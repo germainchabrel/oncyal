@@ -1,13 +1,13 @@
 {
-  "name": "Oncyal 06",
+  "name": "Oncyal",
   "short_name": "Oncyal",
-  "description": "Itinéraires à vélo qui évitent le bruit, la pollution de l’air et la lumière excessive.",
+  "description": "Itinéraires à vélo ou à pied qui évitent le bruit et la pollution de l’air.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0e1418",
-  "theme_color": "#0e1418",
+  "background_color": "#ffffff",
+  "theme_color": "#eef1f4",
   "icons": [
     {
       "src": "icon-192.png",

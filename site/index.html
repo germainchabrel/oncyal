@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oncyal : itinéraires à vélo au calme</title>
-<meta name="description" content="Oncyal calcule l’itinéraire à vélo le plus calme : il évite le bruit et la pollution de l’air, rue par rue.">
+<title>Oncyal : itinéraires au calme, à vélo ou à pied</title>
+<meta name="description" content="Oncyal calcule l’itinéraire le plus calme, à vélo ou à pied : il évite le bruit et la pollution de l’air, rue par rue.">
 <meta name="theme-color" content="#eef1f4">
 <meta property="og:title" content="Oncyal">
-<meta property="og:description" content="Le chemin le plus calme à vélo : moins de bruit, moins de pollution.">
+<meta property="og:description" content="Le chemin le plus calme, à vélo ou à pied : moins de bruit, moins de pollution.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oncyal.germain-chab.workers.dev/">
 <meta property="og:image" content="https://oncyal.germain-chab.workers.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Oncyal : un martin-pêcheur posé au bout d’une vague qui s’apaise">
+<meta property="og:image:alt" content="Oncyal : un martin-pêcheur posé au bout d’une onde qui s’apaise">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -230,7 +230,7 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
   <div class="brand card"><h1 class="wm">oncyal</h1><div class="mode" role="group" aria-label="Mode de déplacement" data-en-t="Travel mode"><button class="mb on" id="m-velo" type="button" onclick="choisirMode('velo')" aria-pressed="true" title="À vélo" aria-label="À vélo" data-en-t="By bike"><svg><use href="#i-bike"/></svg></button><button class="mb" id="m-pied" type="button" onclick="choisirMode('pied')" aria-pressed="false" title="À pied" aria-label="À pied" data-en-t="On foot"><svg><use href="#i-walk"/></svg></button></div><button class="lg" id="lg" type="button" onclick="changerLangue()">EN</button><svg class="wave" viewBox="0 0 186 36" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">
 <defs><linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="186" y2="0"><stop offset="0" stop-color="#16a0e6" stop-opacity="0"/><stop offset=".3" stop-color="#16a0e6" stop-opacity=".55"/><stop offset="1" stop-color="#16a0e6" stop-opacity="1"/></linearGradient></defs>
 <path d="M0.0 18.0 L1.5 22.2 L3.0 25.6 L4.5 27.7 L6.0 28.4 L7.5 27.7 L9.0 25.9 L10.5 23.2 L12.0 20.1 L13.5 17.0 L15.0 14.3 L16.5 12.2 L18.0 11.1 L19.5 11.0 L21.0 11.7 L22.5 13.2 L24.0 15.1 L25.5 17.3 L27.0 19.4 L28.5 21.1 L30.0 22.3 L31.5 22.8 L33.0 22.7 L34.5 22.0 L36.0 20.9 L37.5 19.5 L39.0 18.0 L40.5 16.7 L42.0 15.6 L43.5 14.9 L45.0 14.7 L46.5 14.9 L48.0 15.5 L49.5 16.3 L51.0 17.3 L52.5 18.3 L54.0 19.2 L55.5 19.8 L57.0 20.2 L58.5 20.2 L60.0 20.0 L61.5 19.5 L63.0 18.9 L64.5 18.2 L66.0 17.6 L67.5 17.0 L69.0 16.6 L70.5 16.5 L72.0 16.5 L73.5 16.7 L75.0 17.1 L76.5 17.5 L78.0 18.0 L79.5 18.4 L81.0 18.8 L82.5 19.0 L84.0 19.0 L85.5 19.0 L87.0 18.8 L88.5 18.5 L90.0 18.2 L91.5 17.9 L93.0 17.6 L94.5 17.4 L96.0 17.3 L97.5 17.3 L99.0 17.4 L100.5 17.5 L102.0 17.7 L103.5 17.9 L105.0 18.1 L106.5 18.3 L108.0 18.4 L109.5 18.5 L111.0 18.5 L112.5 18.4 L114.0 18.3 L115.5 18.1 L117.0 18.0 L118.5 17.9 L120.0 17.8 L121.5 17.7 L123.0 17.7 L124.5 17.7 L126.0 17.7 L127.5 17.8 L129.0 17.9 L130.5 18.0 L132.0 18.1 L133.5 18.2 L135.0 18.2 L136.5 18.2 L138.0 18.2 L139.5 18.2 L141.0 18.1 L142.5 18.0 L144.0 18.0 L145.5 17.9 L147.0 17.9 L148.5 17.8 L150.0 17.8 L151.5 17.9 L153.0 17.9 L154.5 18.0 L156.0 18.0 L157.5 18.0 L159.0 18.1" fill="none" stroke="url(#wg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M159 18.2 L183 18.2" fill="none" stroke="#16a0e6" stroke-width="1.6" stroke-linecap="round"/><g aria-label="martin-pêcheur"><path d="M161 21.2 L164.6 15.6 L166.8 16.8 Z" fill="#0b6fa8"/><path d="M164 17.2 C164.4 12.4 167.9 9.3 172 9.4 C175.3 9.5 177.3 11.6 177.3 14 C177.3 16.5 175.1 17.6 171.6 17.7 L166 17.7 Z" fill="#16a0e6"/><path d="M167.4 12.6 C169 11.4 171.4 11 173.4 11.6 C171.6 12.2 169.6 13 167.4 12.6 Z" fill="#7fd3ff" opacity=".8"/><path d="M168 17.6 C170.6 18.2 174.6 17.6 176.6 15.2 C177 17.2 174.8 18.8 171.9 18.9 C170.3 18.9 169 18.5 168 17.6 Z" fill="#f28a2e"/><path d="M176.7 12.5 L183.6 13.5 L176.9 14.5 Z" fill="#8a9aa8"/><circle cx="174.6" cy="12.2" r=".9" fill="#04121c"/><circle cx="175.7" cy="14.9" r=".8" fill="#eaf6fc"/><path d="M170.2 18.4 v1.3 M172.4 18.4 v1.3" stroke="#f28a2e" stroke-width=".8" stroke-linecap="round"/></g></svg></div>
+<path d="M159 18.2 L183 18.2" fill="none" stroke="#16a0e6" stroke-width="1.6" stroke-linecap="round"/><g aria-label="martin-pêcheur" transform="translate(158.5 6.2)"><path d="M3 15.2 L6.6 10.4 L8.8 11.9 Z" fill="#0b7fc0"/><path d="M6 11.6 C6 6.5 9 2.5 13 2.5 C16 2.5 18 4.6 18 7.2 C18 10 15.8 12.2 12.5 12.2 L7 12.2 C6.4 12.2 6 12 6 11.6 Z" fill="#16a0e6"/><path d="M9.5 12.2 L12.5 12.2 C15.8 12.2 18 10 18 7.2 C17 9.7 13.6 11.6 9.5 12.2 Z" fill="#f28a2e"/><path d="M17.4 5.9 L24.4 7.3 L17.6 8.6 Z" fill="#15222d"/><circle cx="15" cy="5.9" r=".8" fill="#fff"/></g></svg></div>
   <div id="cards">
     <div class="pt card">
       <label for="aS" data-en="Start">Départ</label>
