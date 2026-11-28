@@ -61,9 +61,10 @@ input[type=text]:focus{border-color:var(--sage);outline:none}
 .sug li small{display:block;color:var(--mute);font-size:12px;margin-top:1px}
 .swap{align-self:center;margin:-14px 0;z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--sage);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:var(--sh)}
 .swap svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ic{flex:none;width:38px;height:38px;border:1px solid var(--line2);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;padding:0;display:grid;place-items:center}
-.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.ic.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.ic{flex:none;width:38px;height:38px;border:1px solid #9fd4f3;border-radius:8px;background:#fff;color:#16a0e6;cursor:pointer;padding:0;display:grid;place-items:center}
+.ic svg{width:18px;height:18px;fill:#fff;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.on{background:#16a0e6;border-color:#16a0e6;color:#fff}
+.ic.on svg{fill:#16a0e6}
 .msg{padding:9px 12px;font-size:13px;color:var(--mute)}
 .msg:empty{display:none}
 .ok{color:var(--sage)}.ko{color:var(--bad)}.wait{color:var(--amber)}
@@ -145,6 +146,12 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
 .md .cle p+p{margin-top:8px}
 .md .cle b{font-weight:700;color:var(--sage)}
 
+.mode{display:flex;gap:2px;padding:2px;border:1px solid var(--line2);border-radius:8px}
+.mb{width:30px;height:24px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center}
+.mb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mb.on{background:#16a0e6;color:#fff}
+.mb:focus-visible{outline:2px solid var(--sage);outline-offset:1px}
+
 /* Carte */
 .dk{filter:grayscale(1) brightness(1.05) contrast(.82)}
 .pin-i{animation:drop .35s ease-out}
@@ -212,13 +219,15 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
     <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16l3.5-7h6.5l3 7M9 9L7.8 6.5H6M12 16l3.5-7M14 6.5h2.5"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13.5" cy="4.2" r="1.9"/><path d="M9.5 21.5l2.6-6.2 2.4 2.7v3.5M12.1 15.3l-.9-5.3 3.1-1.4 2 3.4 2.2 1M11.2 10l-3 2.2v3.2"/></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v14M7 18l-3-3M7 18l3-3M17 20V6M17 6l-3 3M17 6l3 3"/></symbol>
   </defs>
 </svg>
 <div id="map"></div>
 
 <div id="col">
-  <div class="brand card"><h1 class="wm">oncyal</h1><button class="lg" id="lg" type="button" onclick="changerLangue()">EN</button><svg class="wave" viewBox="0 0 186 36" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">
+  <div class="brand card"><h1 class="wm">oncyal</h1><div class="mode" role="group" aria-label="Mode de déplacement" data-en-t="Travel mode"><button class="mb on" id="m-velo" type="button" onclick="choisirMode('velo')" aria-pressed="true" title="À vélo" aria-label="À vélo" data-en-t="By bike"><svg><use href="#i-bike"/></svg></button><button class="mb" id="m-pied" type="button" onclick="choisirMode('pied')" aria-pressed="false" title="À pied" aria-label="À pied" data-en-t="On foot"><svg><use href="#i-walk"/></svg></button></div><button class="lg" id="lg" type="button" onclick="changerLangue()">EN</button><svg class="wave" viewBox="0 0 186 36" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">
 <defs><linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="186" y2="0"><stop offset="0" stop-color="#16a0e6" stop-opacity="0"/><stop offset=".3" stop-color="#16a0e6" stop-opacity=".55"/><stop offset="1" stop-color="#16a0e6" stop-opacity="1"/></linearGradient></defs>
 <path d="M0.0 18.0 L1.5 22.2 L3.0 25.6 L4.5 27.7 L6.0 28.4 L7.5 27.7 L9.0 25.9 L10.5 23.2 L12.0 20.1 L13.5 17.0 L15.0 14.3 L16.5 12.2 L18.0 11.1 L19.5 11.0 L21.0 11.7 L22.5 13.2 L24.0 15.1 L25.5 17.3 L27.0 19.4 L28.5 21.1 L30.0 22.3 L31.5 22.8 L33.0 22.7 L34.5 22.0 L36.0 20.9 L37.5 19.5 L39.0 18.0 L40.5 16.7 L42.0 15.6 L43.5 14.9 L45.0 14.7 L46.5 14.9 L48.0 15.5 L49.5 16.3 L51.0 17.3 L52.5 18.3 L54.0 19.2 L55.5 19.8 L57.0 20.2 L58.5 20.2 L60.0 20.0 L61.5 19.5 L63.0 18.9 L64.5 18.2 L66.0 17.6 L67.5 17.0 L69.0 16.6 L70.5 16.5 L72.0 16.5 L73.5 16.7 L75.0 17.1 L76.5 17.5 L78.0 18.0 L79.5 18.4 L81.0 18.8 L82.5 19.0 L84.0 19.0 L85.5 19.0 L87.0 18.8 L88.5 18.5 L90.0 18.2 L91.5 17.9 L93.0 17.6 L94.5 17.4 L96.0 17.3 L97.5 17.3 L99.0 17.4 L100.5 17.5 L102.0 17.7 L103.5 17.9 L105.0 18.1 L106.5 18.3 L108.0 18.4 L109.5 18.5 L111.0 18.5 L112.5 18.4 L114.0 18.3 L115.5 18.1 L117.0 18.0 L118.5 17.9 L120.0 17.8 L121.5 17.7 L123.0 17.7 L124.5 17.7 L126.0 17.7 L127.5 17.8 L129.0 17.9 L130.5 18.0 L132.0 18.1 L133.5 18.2 L135.0 18.2 L136.5 18.2 L138.0 18.2 L139.5 18.2 L141.0 18.1 L142.5 18.0 L144.0 18.0 L145.5 17.9 L147.0 17.9 L148.5 17.8 L150.0 17.8 L151.5 17.9 L153.0 17.9 L154.5 18.0 L156.0 18.0 L157.5 18.0 L159.0 18.1" fill="none" stroke="url(#wg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M159 18.2 L183 18.2" fill="none" stroke="#16a0e6" stroke-width="1.6" stroke-linecap="round"/><g aria-label="martin-pêcheur"><path d="M161 21.2 L164.6 15.6 L166.8 16.8 Z" fill="#0b6fa8"/><path d="M164 17.2 C164.4 12.4 167.9 9.3 172 9.4 C175.3 9.5 177.3 11.6 177.3 14 C177.3 16.5 175.1 17.6 171.6 17.7 L166 17.7 Z" fill="#16a0e6"/><path d="M167.4 12.6 C169 11.4 171.4 11 173.4 11.6 C171.6 12.2 169.6 13 167.4 12.6 Z" fill="#7fd3ff" opacity=".8"/><path d="M168 17.6 C170.6 18.2 174.6 17.6 176.6 15.2 C177 17.2 174.8 18.8 171.9 18.9 C170.3 18.9 169 18.5 168 17.6 Z" fill="#f28a2e"/><path d="M176.7 12.5 L183.6 13.5 L176.9 14.5 Z" fill="#8a9aa8"/><circle cx="174.6" cy="12.2" r=".9" fill="#04121c"/><circle cx="175.7" cy="14.9" r=".8" fill="#eaf6fc"/><path d="M170.2 18.4 v1.3 M172.4 18.4 v1.3" stroke="#f28a2e" stroke-width=".8" stroke-linecap="round"/></g></svg></div>
@@ -268,23 +277,16 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
   </div>
 
   <details>
-    <summary>À savoir</summary>
-    <ul>
-      <li>Ce sont des modèles et des estimations, pas des mesures prises dans la rue.</li>
-      <li>L’état du sol et la sécurité d’un chemin ne sont pas évalués.</li>
-    </ul>
-  </details>
-
-  <details>
     <summary>Itinéraire</summary>
-    <p>Chaque rue a une durée de parcours à vélo. Oncyal y ajoute des pénalités quand la rue est bruyante ou polluée, puis cherche le trajet dont le total est le plus faible (algorithme A*).</p>
+    <p>Chaque rue a une durée de parcours, à vélo ou à pied selon le mode choisi en haut à gauche. Oncyal y ajoute des pénalités quand la rue est bruyante ou polluée, puis cherche le trajet dont le total est le plus faible (algorithme A*).</p>
     <ul>
       <li>Couleurs du trajet : vert, calme ; jaune, moyen ; rouge, bruyant (68 dB et plus, 62 dB la nuit) ou parmi les rues les plus polluées du secteur.</li>
       <li>Entre 22 h et 6 h, le bruit pris en compte est le bruit de nuit.</li>
-      <li>Sécurité : les pistes cyclables séparées de la circulation et les rues à 30 km/h sont préférées ; chaque feu, chaque traversée de grand axe et chaque accident de vélo recensé de 2020 à 2024 rend le passage plus coûteux.</li>
-      <li>Voies privées exclues ; sens uniques et double-sens cyclables respectés. Là où le vélo est interdit mais la marche permise, la durée est comptée au pas.</li>
+      <li>À vélo : de 15 à 19 km/h environ sur la chaussée et les pistes, moins sur les chemins. Les pistes cyclables séparées de la circulation et les rues à 30 km/h sont préférées, les grands axes évités ; chaque feu, chaque traversée de grand axe et chaque accident de vélo recensé de 2020 à 2024 rend le passage plus coûteux. Les chemins piétons sont permis ; là où le vélo y est interdit, la durée est comptée au pas. Sens uniques et double-sens cyclables respectés.</li>
+      <li>À pied : 5 km/h environ. Les pistes cyclables ne sont jamais empruntées. Rues piétonnes, trottoirs, chemins et rues à 30 km/h sont préférés, les grands axes évités ; chaque feu et chaque traversée de grand axe rend le passage plus coûteux. Les sens uniques ne comptent pas, les accidents de vélo non plus.</li>
+      <li>Voies privées exclues dans les deux modes.</li>
       <li>Lieux clos (stades, campus, hôpitaux, cimetières, parcs la nuit) : empruntés seulement s’il n’existe aucun autre chemin, et signalés sur la carte. Les horaires d’ouverture connus sont respectés.</li>
-      <li>Points utiles : fontaines, stations de réparation et magasins de cycles à moins de 40 m du trajet ; arceaux vélo à moins de 150 m de l’arrivée.</li>
+      <li>Points utiles : fontaines, stations de réparation et magasins de cycles à moins de 40 m du trajet ; arceaux vélo à moins de 150 m de l’arrivée. À pied, seulement les fontaines.</li>
     </ul>
   </details>
 
@@ -312,17 +314,9 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
   </details>
 
   <details>
-    <summary>Vie privée</summary>
-    <ul>
-      <li>Votre position, vos traces et vos lieux favoris restent dans votre navigateur.</li>
-      <li class="cfwa" hidden>Mesure d’audience anonyme, sans cookie : Cloudflare Web Analytics.</li>
-    </ul>
-  </details>
-
-  <details>
     <summary>Mentions légales et licences</summary>
     <ul>
-      <li>Éditeur : particulier, à titre non professionnel. Conformément à l’article 6 de la loi pour la confiance dans l’économie numérique (LCEN), son identité est communiquée à l’hébergeur.</li>
+      <li>Éditeur : particulier (Germain Chabrel), à titre non professionnel. Conformément à l’article 6 de la loi pour la confiance dans l’économie numérique (LCEN), son identité est communiquée à l’hébergeur.</li>
       <li>Hébergeur : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.</li>
       <li>Données du site (dossier tuiles) : base de données dérivée d’OpenStreetMap, mise à disposition sous licence <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>, © contributeurs OpenStreetMap, avec des données du Cerema, de la DRIEAT Île-de-France, de la DGAC, de l’ONISR et des agences de surveillance de l’air citées plus haut.</li>
       <li>Données des agences de surveillance de l’air : publiées en données ouvertes, réutilisées avec mention de la source.</li>
@@ -338,23 +332,16 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
   </div>
 
   <details>
-    <summary>Good to know</summary>
-    <ul>
-      <li>These are models and estimates, not street measurements.</li>
-      <li>Surface condition and path safety are not assessed.</li>
-    </ul>
-  </details>
-
-  <details>
     <summary>Route</summary>
-    <p>Each street has a cycling time. Oncyal adds penalties when a street is noisy or polluted, then looks for the route with the lowest total (A* algorithm).</p>
+    <p>Each street has a travel time, by bike or on foot depending on the mode chosen at the top left. Oncyal adds penalties when a street is noisy or polluted, then looks for the route with the lowest total (A* algorithm).</p>
     <ul>
       <li>Route colours: green, quiet; yellow, medium; red, noisy (68 dB and above, 62 dB at night) or among the most polluted streets nearby.</li>
       <li>Between 10 pm and 6 am, the noise used is night noise.</li>
-      <li>Safety: cycle tracks separated from traffic and 30 km/h streets are preferred; each traffic light, each major road crossing and each bike accident recorded from 2020 to 2024 makes a section costlier.</li>
-      <li>Private roads excluded; one-way streets and contraflow cycling respected. Where cycling is forbidden but walking allowed, time is counted at walking pace.</li>
+      <li>By bike: about 15 to 19 km/h on roads and cycle tracks, less on paths. Cycle tracks separated from traffic and 30 km/h streets are preferred, major roads avoided; each traffic light, each major road crossing and each bike accident recorded from 2020 to 2024 makes a section costlier. Footpaths are allowed; where cycling is forbidden on them, time is counted at walking pace. One-way streets and contraflow cycling respected.</li>
+      <li>On foot: about 5 km/h. Cycle tracks are never used. Pedestrian streets, pavements, paths and 30 km/h streets are preferred, major roads avoided; each traffic light and each major road crossing makes a section costlier. One-way streets do not apply, nor do bike accidents.</li>
+      <li>Private roads excluded in both modes.</li>
       <li>Enclosed places (sports grounds, campuses, hospitals, cemeteries, parks at night): only used when there is no other way, and flagged on the map. Known opening hours are respected.</li>
-      <li>Useful points: drinking water, repair stations and bike shops within 40 m of the route; bike parking within 150 m of the destination.</li>
+      <li>Useful points: drinking water, repair stations and bike shops within 40 m of the route; bike parking within 150 m of the destination. On foot, drinking water only.</li>
     </ul>
   </details>
 
@@ -382,17 +369,9 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
   </details>
 
   <details>
-    <summary>Privacy</summary>
-    <ul>
-      <li>Your location, your tracks and your favourite places stay in your browser.</li>
-      <li class="cfwa" hidden>Anonymous, cookie-free audience measurement: Cloudflare Web Analytics.</li>
-    </ul>
-  </details>
-
-  <details>
     <summary>Legal notice and licences</summary>
     <ul>
-      <li>Publisher: private individual, non-professional. In accordance with article 6 of the French LCEN law, their identity has been provided to the host.</li>
+      <li>Publisher: private individual (Germain Chabrel), non-professional. In accordance with article 6 of the French LCEN law, their details have been provided to the host.</li>
       <li>Host: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States.</li>
       <li>Site data (tiles folder): database derived from OpenStreetMap, made available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> licence, © OpenStreetMap contributors, with data from Cerema, DRIEAT Île-de-France, DGAC, ONISR and the air monitoring agencies listed above.</li>
       <li>Air monitoring agencies’ data: published as open data, reused with attribution.</li>
@@ -607,6 +586,7 @@ function avertZones(r) {
     txt.push(esc(msg));
   });
 }
+var MODE = 'velo';   // 'velo' ou 'pied'
 var P_ACC = 400;   // coût de chaque accident de vélo recensé (2020-2024) sur une rue
 var P_FEU = 250, P_TRAV = 150;   // coût d'un feu, d'une traversée de grand axe (secondes pondérées) ; testé : 2 à 3 fois moins de feux pour 1 dB de plus au plus
 /* Rouge : 68 dB Lden le jour, 62 dB Lnight la nuit (seuils réglementaires des points noirs du bruit routier). */
@@ -668,6 +648,14 @@ function bikePrio(h, a) {
   if (a & 128) b *= 0.85;                                // rue à 30 km/h ou moins
   return b;
 }
+/* Priorités à pied : rues piétonnes, trottoirs et chemins préférés, grands axes évités. */
+function footPrio(h, a) {
+  if (h === 'pedestrian' || h === 'footway' || h === 'living_street') return 0.75;
+  if (h === 'path' || h === 'track' || h === 'bridleway' || h === 'steps') return 0.85;
+  var b = h === 'primary' ? 1.5 : h === 'secondary' ? 1.3 : h === 'tertiary' ? 1.1 : 1;
+  if (a & 128) b *= 0.9;                                 // rue à 30 km/h ou moins
+  return b;
+}
 function adjFor(prof, paths) {
   var key = prof + paths; if (G.A[key]) return G.A[key];
   var N = G.N, M = G.M, bike = prof === 'bike', deg = new Int32Array(N), par = new Int32Array(N), mark = new Uint8Array(N), i, e, j;
@@ -684,7 +672,11 @@ function adjFor(prof, paths) {
         if (PATHY[h] && !paths && !(a & 16)) continue;
         var o = ((a >> 2) & 3) - 1; d = o === 1 ? 1 : o === -1 ? 2 : 3; sp = SP[h][0]; pr = bikePrio(h, a);
       }
-    } else { if (a & 1) continue; d = 3; sp = SP[h][1]; }   // interdit aux piétons (privé, foot=no...)
+    } else {
+      if (a & 1) continue;                                // interdit aux piétons (privé, foot=no...)
+      if (h === 'cycleway') continue;                     // à pied : jamais sur les pistes cyclables
+      d = 3; sp = SP[h][1]; pr = footPrio(h, a);          // sens uniques sans effet
+    }
     dir[e] = d; tt[e] = G.len[e] / sp; cf[e] = tt[e] * pr;
     if (cf[e] > 0 && G.len[e] / cf[e] > vmax) vmax = G.len[e] / cf[e];
     if (d & 1) deg[G.eu[e]]++; if (d & 2) deg[G.ev[e]]++;
@@ -751,7 +743,7 @@ Heap.prototype.pop = function () {
 };
 /* A* entre deux points accrochés (nœuds virtuels S = N, T = N + 1). Coût = temps × priorité vélo × pénalité de la rue. */
 function astar(A, sa, ta, pe, ban, np, maxC) {
-  pe = pe || G.pen; var sig = G.sig, nmaj = G.nmaj, emaj = G.emaj, accv = G.accv;
+  pe = pe || G.pen; var sig = G.sig, nmaj = G.nmaj, emaj = G.emaj, accv = G.accv, pacc = MODE === 'pied' ? 0 : P_ACC;   // accidents de vélo : sans objet à pied
   var GN = G.N, S = GN, T = GN + 1, NN = GN + 2, D = new Float64Array(NN).fill(Infinity), PN = new Int32Array(NN).fill(-1), PA = new Int32Array(NN), H = new Heap(), X = G.xy;
   var EX = [], XA = {};
   function ex(from, to, e, a, b) { (XA[from] = XA[from] || []).push(EX.length); EX.push({ to: to, e: e, a: a, b: b }); }
@@ -769,7 +761,7 @@ function astar(A, sa, ta, pe, ban, np, maxC) {
   D[S] = 0; H.push(h(S), S);
   while (H.n) {
     var u = H.pop(), du = D[u]; if (u === T) break; if (H.top > du + h(u) + 1e-6) continue; if (maxC && H.top > maxC) break;
-    if (u < GN) for (var j = off[u]; j < off[u + 1]; j++) { var e = aed[j], v = head[j]; relax(v, du + cf[e] * pe[e] + (sig[v] ? P_FEU : 0) + (nmaj[v] && !emaj[e] ? P_TRAV : 0) + accv[e] * P_ACC, j, u); }
+    if (u < GN) for (var j = off[u]; j < off[u + 1]; j++) { var e = aed[j], v = head[j]; relax(v, du + cf[e] * pe[e] + (sig[v] ? P_FEU : 0) + (nmaj[v] && !emaj[e] ? P_TRAV : 0) + accv[e] * pacc, j, u); }
     var xl = XA[u];
     if (xl) for (var q = 0; q < xl.length; q++) { var z = EX[xl[q]], e2 = z.e; relax(z.to, du + cf[e2] * Math.abs(z.b - z.a) * pe[e2], -2 - xl[q], u); }
   }
@@ -831,7 +823,7 @@ async function computeRoute() {
     var bb = L.latLngBounds([Math.min.apply(null, lats) - dl, Math.min.apply(null, lngs) - dn], [Math.max.apply(null, lats) + dl, Math.max.apply(null, lngs) + dn]);
     if (!(await loadNet(bb, run))) return;
     say('wait', T('Recherche du meilleur chemin…', 'Finding the best route…')); await sleep(20);
-    var A = adjFor('bike', true), S = P.map(function (p) { return snapEdge(p, A); }), n = S.length - 1;
+    var A = adjFor(MODE === 'pied' ? 'foot' : 'bike', true), S = P.map(function (p) { return snapEdge(p, A); }), n = S.length - 1;
     if (!S[0] || !S[n] || S[0].d > 500 || S[n].d > 500) throw new Error(T('le départ ou l’arrivée est trop loin d’une rue ou d’un chemin accessible (les voies privées sont exclues).', 'the start or destination is too far from an accessible street or path (private roads are excluded).'));
     for (i = 1; i < n; i++) if (!S[i] || S[i].d > 500) throw new Error(T('un point de passage est trop loin d’une rue ou d’un chemin accessible.', 'a waypoint is too far from an accessible street or path.'));
     var st = chemin(A, S);
@@ -935,6 +927,7 @@ function accrocher(layer, leg) {
    plausibles, passage par l'étape, respect d'un passage évité. Résultat affiché dans un tableau. */
 async function lancerTests() {
   var R = [], t0g = performance.now(), garde = new Set(EVITE);
+  var modeAvant = MODE; MODE = 'velo';
   async function trajet(a, b, v) {
     clearAll(); if (v) pts.vias = [L.latLng(v[0], v[1])];
     pts.start = L.latLng(a[0], a[1]); pts.end = L.latLng(b[0], b[1]);
@@ -1010,6 +1003,15 @@ async function lancerTests() {
     var rf = await trajet([45.7578, 4.8320], [45.7772, 4.8520]);
     cas('Lyon, arrivée dans le parc de la Tête d’Or : trajet trouvé, que le parc soit ouvert ou fermé', !!rf, rf ? (rf.m.len / 1000).toFixed(1) + ' km' + ($('rs').textContent ? ' · ' + $('rs').textContent : ' · parc ouvert') : 'pas de trajet : ' + $('rs').textContent);
   }
+  // mode à pied : trajet trouvé, jamais sur une piste cyclable
+  MODE = 'pied';
+  var rp = await trajet([43.6950, 7.2650], [43.7190, 7.2760]), pistes = (rp ? rp.st : []).filter(function (x) { return HWN[G.hw[x.e]] === 'cycleway'; }).length;
+  cas('À pied : Nice, Masséna → Cimiez, trajet trouvé sans piste cyclable', rp && pistes === 0 && privees(rp) === 0, rp ? (rp.m.len / 1000).toFixed(1) + ' km, ' + pistes + ' bout(s) de piste' : 'pas de trajet : ' + $('rs').textContent);
+  if (DEPS.some(function (d) { return d[0] === '75'; })) {
+    var rp2 = await trajet([48.8532, 2.3692], [48.8422, 2.3219]), p2 = (rp2 ? rp2.st : []).filter(function (x) { return HWN[G.hw[x.e]] === 'cycleway'; }).length;
+    cas('À pied : Paris, Bastille → Montparnasse, sans piste cyclable', rp2 && p2 === 0, rp2 ? (rp2.m.len / 1000).toFixed(1) + ' km, ' + p2 + ' bout(s) de piste' : 'pas de trajet : ' + $('rs').textContent);
+  }
+  MODE = modeAvant;
   EVITE = garde; clearAll();
   var ok = R.filter(function (x) { return x.ok; }).length;
   var el = document.createElement('div'); el.className = 'card tests';
@@ -1158,17 +1160,24 @@ function traces(r) {
 function voletDl() { var v = $('dl'), b = $('dlb'), on = v.hidden; v.hidden = !on; b.setAttribute('aria-expanded', on); }
 
 /* ---------- Lien partageable : départ et arrivée dans l'adresse de la page ---------- */
+function choisirMode(m, silencieux) {
+  MODE = m === 'pied' ? 'pied' : 'velo';
+  ['velo', 'pied'].forEach(function (k) { var b = $('m-' + k); b.classList.toggle('on', k === MODE); b.setAttribute('aria-pressed', k === MODE); });
+  try { localStorage.setItem('oncyal_mode', MODE); } catch (e) {}
+  if (!silencieux && pts.start && pts.end) computeRoute();
+}
 function majURL() {
   if (!pts.start || !pts.end) return;
   var c = function (p) { return p.lat.toFixed(5) + ',' + p.lng.toFixed(5); };
   var q = new URLSearchParams({ de: c(pts.start), a: c(pts.end), dn: $('aS').value || '', an: $('aE').value || '' });
   if (pts.vias.length) q.set('v', pts.vias.map(c).join(';'));
+  if (MODE === 'pied') q.set('m', 'pied');
   try { history.replaceState(null, '', location.pathname + '?' + q.toString()); } catch (e) {}
 }
 function partager() {
   majURL();
-  var url = location.href, titre = 'Oncyal 06';
-  if (navigator.share) return navigator.share({ title: titre, text: T('Mon itinéraire à vélo au calme', 'My quiet bike route'), url: url }).catch(function () {});
+  var url = location.href, titre = 'Oncyal';
+  if (navigator.share) return navigator.share({ title: titre, text: (MODE === 'pied' ? T('Mon itinéraire à pied au calme', 'My quiet walking route') : T('Mon itinéraire à vélo au calme', 'My quiet bike route')), url: url }).catch(function () {});
   (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { say('ok', T('Lien copié : collez-le dans un message.', 'Link copied: paste it into a message.')); })
     .catch(function () { window.prompt(T('Copiez ce lien :', 'Copy this link:'), url); });
 }
@@ -1177,6 +1186,7 @@ function lireURL() {
   if (!de || !a) return;
   var p = function (v) { var t = v.split(',').map(Number); return t.length === 2 && isFinite(t[0]) && isFinite(t[1]) ? L.latLng(t[0], t[1]) : null; };
   var s = p(de), e = p(a); if (!s || !e) return;
+  if (q.get('m') === 'pied') choisirMode('pied', true);
   ready.then(function () {
     if (!HWL.length || !inCov(s) || !inCov(e)) return;
     var v = (q.get('v') || '').split(';').map(p).filter(function (x) { return x && inCov(x); });
@@ -1195,6 +1205,7 @@ function pointsUtiles(all) {
   var cx = Math.cos(all[0][0] * Math.PI / 180) * 111320, bb = L.latLngBounds(all).pad(0.02), nb = [0, 0, 0, 0];
   var P = all.map(function (q) { return [q[1] * cx, q[0] * 110540]; }), fin = P[P.length - 1];
   G.poi.forEach(function (q) {
+    if (MODE === 'pied' && q[2] !== 0) return;          // à pied : seulement les fontaines
     var x = q[1] * cx, y = q[0] * 110540;
     if (q[2] === 1) { if (Math.hypot(x - fin[0], y - fin[1]) > 150) return; }
     else {
@@ -1443,6 +1454,7 @@ function appliquerLangue() {
 }
 function changerLangue() { try { localStorage.setItem('oncyal_lang', LANG === 'en' ? 'fr' : 'en'); } catch (e) {} majURL(); location.reload(); }
 appliquerLangue();
+try { if (localStorage.getItem('oncyal_mode') === 'pied' && !/[?&]m=/.test(location.search) && !/[?&]de=/.test(location.search)) choisirMode('pied', true); } catch (e) {}
 lireURL();
 if (location.hash === '#tests') ready.then(function () { setTimeout(lancerTests, 500); });
 
