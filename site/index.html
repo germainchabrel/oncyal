@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oncyal : itinéraires à vélo au calme</title>
 <meta name="description" content="Oncyal calcule l’itinéraire à vélo le plus calme : il évite le bruit et la pollution de l’air, rue par rue.">
-<meta name="theme-color" content="#08131d">
+<meta name="theme-color" content="#eef1f4">
 <meta property="og:title" content="Oncyal">
 <meta property="og:description" content="Le chemin le plus calme à vélo : moins de bruit, moins de pollution.">
 <meta property="og:type" content="website">
@@ -32,10 +32,10 @@ var EARLY = { i: fetch('tuiles/index.json'), h: fetch('tuiles/hw.json') };
 EARLY.i.catch(function () {}); EARLY.h.catch(function () {});
 </script>
 <style>
-:root{color-scheme:dark;--bg:#08131d;--glass:#08131df0;--field:#0d1e2c;--line:#16293a;--line2:#21405a;--ink:#e2ebf1;--mute:#8aa0b0;--sage:#16a0e6;--kf:#f28a2e;--amber:#e3b45f;--bad:#ec8a80;--sh:0 6px 24px #000b}
+:root{color-scheme:light;--bg:#f6f8fa;--glass:#fffffff2;--field:#f1f4f7;--line:#dde3e8;--line2:#c5d0d9;--ink:#15222d;--mute:#56687a;--sage:#0a7fc2;--kf:#e07a1f;--amber:#a86a00;--bad:#c0392b;--sh:0 4px 18px #0f1e2b24}
 html,body{height:100%;height:100dvh;margin:0;overflow:hidden}
 body{font:14px/1.5 ui-sans-serif,'Segoe UI Variable Text','Segoe UI',system-ui,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-#map{position:fixed;inset:0;background:#0a1620}
+#map{position:fixed;inset:0;background:#e6e9ec}
 .card{background:var(--glass);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
 
 /* Colonne en haut à gauche : nom, panneaux Départ et Arrivée, messages */
@@ -53,24 +53,24 @@ body{font:14px/1.5 ui-sans-serif,'Segoe UI Variable Text','Segoe UI',system-ui,R
 .fld{position:relative;flex:1;min-width:0}
 input[type=text]{width:100%;box-sizing:border-box;padding:9px 10px;margin:0;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit}
 input[type=text]:focus{border-color:var(--sage);outline:none}
-.sug{position:absolute;top:100%;left:0;right:0;z-index:1200;margin:4px 0 0;padding:0;list-style:none;background:#0d2132;border:1px solid var(--line2);border-radius:8px;max-height:230px;overflow-y:auto;box-shadow:var(--sh)}
+.sug{position:absolute;top:100%;left:0;right:0;z-index:1200;margin:4px 0 0;padding:0;list-style:none;background:#fff;border:1px solid var(--line2);border-radius:8px;max-height:230px;overflow-y:auto;box-shadow:var(--sh)}
 .sug li{padding:9px 10px;cursor:pointer;font-size:.9em;border-bottom:1px solid var(--line)}
 .sug li:last-child{border-bottom:0}
-.sug li.on{background:#16314a}
+.sug li.on{background:#e6f1f9}
 .sug li.none{color:var(--mute);cursor:default}
 .sug li small{display:block;color:var(--mute);font-size:12px;margin-top:1px}
 .swap{align-self:center;margin:-14px 0;z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--sage);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:var(--sh)}
 .swap svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ic{flex:none;width:38px;height:38px;border:1px solid var(--line2);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;padding:0;display:grid;place-items:center}
 .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.ic.on{background:var(--sage);border-color:var(--sage);color:#04121c}
+.ic.on{background:var(--sage);border-color:var(--sage);color:#fff}
 .msg{padding:9px 12px;font-size:13px;color:var(--mute)}
 .msg:empty{display:none}
 .ok{color:var(--sage)}.ko{color:var(--bad)}.wait{color:var(--amber)}
 .msg.wait::before{content:'';display:inline-block;width:.8em;height:.8em;border:2px solid var(--amber);border-right-color:transparent;border-radius:50%;margin-right:6px;vertical-align:-1px;animation:spin .8s linear infinite}
 
 .pill{padding:9px 14px;border-radius:999px;font:inherit;font-weight:600;font-size:13px;cursor:pointer;color:var(--ink);background:var(--glass);border:1px solid var(--line);box-shadow:var(--sh)}
-.pill.go{background:var(--sage);border-color:var(--sage);color:#04121c}
+.pill.go{background:var(--sage);border-color:var(--sage);color:#fff}
 .pill:focus-visible,.ic:focus-visible,.swap:focus-visible,input:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
 
 /* En bas à droite : résumé du trajet, renvoi vers une application, métadonnées */
@@ -92,7 +92,7 @@ input[type=text]:focus{border-color:var(--sage);outline:none}
 .sig a:hover{color:var(--sage)}
 #sum .arr{margin:6px 0 0 25px;font-size:11px;color:var(--mute)}
 .evp{font:13px/1.4 inherit;color:var(--ink)}
-.evp button{display:block;width:100%;margin:6px 0 4px;padding:7px 10px;border-radius:8px;border:1px solid var(--sage);background:var(--sage);color:#04121c;font:inherit;font-weight:600;cursor:pointer}
+.evp button{display:block;width:100%;margin:6px 0 4px;padding:7px 10px;border-radius:8px;border:1px solid var(--sage);background:var(--sage);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .evp a{font-size:11px;color:var(--mute)}
 .sig:hover{color:var(--sage)}
 #sum .app button+button{flex:0 0 auto;background:transparent;color:var(--ink);border-color:var(--line2)}
@@ -104,7 +104,7 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
 #sum .sc b{color:var(--ink);font-weight:600}
 #sum .sc svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #sum .app{display:flex;gap:8px;margin-top:10px}
-#sum .app button{flex:1;padding:8px 10px;border-radius:8px;font:inherit;font-weight:600;font-size:13px;cursor:pointer;background:var(--sage);border:1px solid var(--sage);color:#04121c}
+#sum .app button{flex:1;padding:8px 10px;border-radius:8px;font:inherit;font-weight:600;font-size:13px;cursor:pointer;background:var(--sage);border:1px solid var(--sage);color:#fff}
 #sum .app button[aria-expanded=true]{background:transparent;color:var(--sage)}
 #sum{max-width:320px}
 .dl{margin-top:10px;max-height:min(46dvh,340px);overflow-y:auto}
@@ -140,14 +140,19 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
 .md li{margin:5px 0}
 .md a{color:var(--sage)}
 
+.md .cle{margin:12px 0 4px;padding:10px 12px;border:1px solid var(--sage);border-left-width:4px;border-radius:8px;background:#eaf4fb}
+.md .cle p{margin:0;color:var(--ink)}
+.md .cle p+p{margin-top:8px}
+.md .cle b{font-weight:700;color:var(--sage)}
+
 /* Carte */
-.dk{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
+.dk{filter:grayscale(1) brightness(1.05) contrast(.82)}
 .pin-i{animation:drop .35s ease-out}
 .pin-i svg{display:block}
-.leaflet-tooltip.alert{background:#2a1416;border:1px solid var(--bad);color:#ffd9d5;font:600 12px/1.3 ui-sans-serif,'Segoe UI',system-ui,sans-serif;padding:5px 9px;border-radius:8px;box-shadow:var(--sh);white-space:nowrap;animation:rise .4s ease-out both}
+.leaflet-tooltip.alert{background:#fdecea;border:1px solid var(--bad);color:#7a1f16;font:600 12px/1.3 ui-sans-serif,'Segoe UI',system-ui,sans-serif;padding:5px 9px;border-radius:8px;box-shadow:var(--sh);white-space:nowrap;animation:rise .4s ease-out both}
 .leaflet-tooltip.alert::before{display:none}
-.leaflet-tooltip.alert.noir{background:#2a0f14;border-color:#ff5c7a;color:#ffd0da}
-.leaflet-tooltip.alert.warn{background:#2b2210;border-color:var(--amber);color:#ffe7b3}
+.leaflet-tooltip.alert.noir{background:#fde8ee;border-color:#c2185b;color:#6d0f33}
+.leaflet-tooltip.alert.warn{background:#fff4dc;border-color:var(--amber);color:#5c3b00}
 .leaflet-control-attribution{font-size:10px}
 
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -155,7 +160,7 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
 @keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 #fav{position:fixed;z-index:1300;width:260px;padding:6px;animation:rise .2s ease-out both}
 #fav button,#fav .vide{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
-#fav button:hover,#fav button:focus-visible{background:#16314a;outline:none}
+#fav button:hover,#fav button:focus-visible{background:#e6f1f9;outline:none}
 #fav b{display:block;font-weight:600}
 #fav span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fav .vide{cursor:default;opacity:.6}
@@ -216,7 +221,7 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
   <div class="brand card"><h1 class="wm">oncyal</h1><button class="lg" id="lg" type="button" onclick="changerLangue()">EN</button><svg class="wave" viewBox="0 0 186 36" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">
 <defs><linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="186" y2="0"><stop offset="0" stop-color="#16a0e6" stop-opacity="0"/><stop offset=".3" stop-color="#16a0e6" stop-opacity=".55"/><stop offset="1" stop-color="#16a0e6" stop-opacity="1"/></linearGradient></defs>
 <path d="M0.0 18.0 L1.5 22.2 L3.0 25.6 L4.5 27.7 L6.0 28.4 L7.5 27.7 L9.0 25.9 L10.5 23.2 L12.0 20.1 L13.5 17.0 L15.0 14.3 L16.5 12.2 L18.0 11.1 L19.5 11.0 L21.0 11.7 L22.5 13.2 L24.0 15.1 L25.5 17.3 L27.0 19.4 L28.5 21.1 L30.0 22.3 L31.5 22.8 L33.0 22.7 L34.5 22.0 L36.0 20.9 L37.5 19.5 L39.0 18.0 L40.5 16.7 L42.0 15.6 L43.5 14.9 L45.0 14.7 L46.5 14.9 L48.0 15.5 L49.5 16.3 L51.0 17.3 L52.5 18.3 L54.0 19.2 L55.5 19.8 L57.0 20.2 L58.5 20.2 L60.0 20.0 L61.5 19.5 L63.0 18.9 L64.5 18.2 L66.0 17.6 L67.5 17.0 L69.0 16.6 L70.5 16.5 L72.0 16.5 L73.5 16.7 L75.0 17.1 L76.5 17.5 L78.0 18.0 L79.5 18.4 L81.0 18.8 L82.5 19.0 L84.0 19.0 L85.5 19.0 L87.0 18.8 L88.5 18.5 L90.0 18.2 L91.5 17.9 L93.0 17.6 L94.5 17.4 L96.0 17.3 L97.5 17.3 L99.0 17.4 L100.5 17.5 L102.0 17.7 L103.5 17.9 L105.0 18.1 L106.5 18.3 L108.0 18.4 L109.5 18.5 L111.0 18.5 L112.5 18.4 L114.0 18.3 L115.5 18.1 L117.0 18.0 L118.5 17.9 L120.0 17.8 L121.5 17.7 L123.0 17.7 L124.5 17.7 L126.0 17.7 L127.5 17.8 L129.0 17.9 L130.5 18.0 L132.0 18.1 L133.5 18.2 L135.0 18.2 L136.5 18.2 L138.0 18.2 L139.5 18.2 L141.0 18.1 L142.5 18.0 L144.0 18.0 L145.5 17.9 L147.0 17.9 L148.5 17.8 L150.0 17.8 L151.5 17.9 L153.0 17.9 L154.5 18.0 L156.0 18.0 L157.5 18.0 L159.0 18.1" fill="none" stroke="url(#wg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M159 18.2 L183 18.2" fill="none" stroke="#16a0e6" stroke-width="1.6" stroke-linecap="round"/><g aria-label="martin-pêcheur"><path d="M161 21.2 L164.6 15.6 L166.8 16.8 Z" fill="#0b6fa8"/><path d="M164 17.2 C164.4 12.4 167.9 9.3 172 9.4 C175.3 9.5 177.3 11.6 177.3 14 C177.3 16.5 175.1 17.6 171.6 17.7 L166 17.7 Z" fill="#16a0e6"/><path d="M167.4 12.6 C169 11.4 171.4 11 173.4 11.6 C171.6 12.2 169.6 13 167.4 12.6 Z" fill="#7fd3ff" opacity=".8"/><path d="M168 17.6 C170.6 18.2 174.6 17.6 176.6 15.2 C177 17.2 174.8 18.8 171.9 18.9 C170.3 18.9 169 18.5 168 17.6 Z" fill="#f28a2e"/><path d="M176.7 12.5 L183.6 13.5 L176.9 14.5 Z" fill="#d9e4ec"/><circle cx="174.6" cy="12.2" r=".9" fill="#04121c"/><circle cx="175.7" cy="14.9" r=".8" fill="#eaf6fc"/><path d="M170.2 18.4 v1.3 M172.4 18.4 v1.3" stroke="#f28a2e" stroke-width=".8" stroke-linecap="round"/></g></svg></div>
+<path d="M159 18.2 L183 18.2" fill="none" stroke="#16a0e6" stroke-width="1.6" stroke-linecap="round"/><g aria-label="martin-pêcheur"><path d="M161 21.2 L164.6 15.6 L166.8 16.8 Z" fill="#0b6fa8"/><path d="M164 17.2 C164.4 12.4 167.9 9.3 172 9.4 C175.3 9.5 177.3 11.6 177.3 14 C177.3 16.5 175.1 17.6 171.6 17.7 L166 17.7 Z" fill="#16a0e6"/><path d="M167.4 12.6 C169 11.4 171.4 11 173.4 11.6 C171.6 12.2 169.6 13 167.4 12.6 Z" fill="#7fd3ff" opacity=".8"/><path d="M168 17.6 C170.6 18.2 174.6 17.6 176.6 15.2 C177 17.2 174.8 18.8 171.9 18.9 C170.3 18.9 169 18.5 168 17.6 Z" fill="#f28a2e"/><path d="M176.7 12.5 L183.6 13.5 L176.9 14.5 Z" fill="#8a9aa8"/><circle cx="174.6" cy="12.2" r=".9" fill="#04121c"/><circle cx="175.7" cy="14.9" r=".8" fill="#eaf6fc"/><path d="M170.2 18.4 v1.3 M172.4 18.4 v1.3" stroke="#f28a2e" stroke-width=".8" stroke-linecap="round"/></g></svg></div>
   <div id="cards">
     <div class="pt card">
       <label for="aS" data-en="Start">Départ</label>
@@ -257,31 +262,29 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
   <div class="mdh"><h2 data-en="Metadata">Métadonnées</h2><button class="x" type="button" onclick="openMd(false)" aria-label="Fermer" data-en-t="Close">×</button></div>
 
   <div class="fr">
+  <div class="cle">
+    <p><b>Modifier le trajet</b> : tirez-le vers la rue où vous voulez passer ; un point de passage est créé là où vous lâchez. Touchez-le pour le retirer.</p>
+    <p><b>Éviter un passage</b> : touchez le trajet, puis « Éviter ce passage » (environ 50 m de part et d’autre) ; cela vaut tant que le départ et l’arrivée ne changent pas.</p>
+  </div>
+
   <details>
     <summary>À savoir</summary>
-    <p>Oncyal est un outil d’aide au choix, en version bêta. Ne vous fiez pas à 100 % à ces données.</p>
     <ul>
       <li>Ce sont des modèles et des estimations, pas des mesures prises dans la rue.</li>
       <li>L’état du sol et la sécurité d’un chemin ne sont pas évalués.</li>
-      <li>Respectez la signalisation et restez attentif. Sur les voies piétonnes, roulez au pas ou poussez votre vélo.</li>
-      <li>Départements couverts : <span class="couv"></span>.</li>
     </ul>
   </details>
 
   <details>
     <summary>Itinéraire</summary>
-    <p>Chaque rue a une durée de parcours à vélo. Oncyal y ajoute des pénalités quand la rue est bruyante ou polluée, puis cherche le trajet dont le total est le plus faible (algorithme A*). Un seul trajet est proposé : le plus calme.</p>
+    <p>Chaque rue a une durée de parcours à vélo. Oncyal y ajoute des pénalités quand la rue est bruyante ou polluée, puis cherche le trajet dont le total est le plus faible (algorithme A*).</p>
     <ul>
       <li>Couleurs du trajet : vert, calme ; jaune, moyen ; rouge, bruyant (68 dB et plus, 62 dB la nuit) ou parmi les rues les plus polluées du secteur.</li>
-      <li>Modifier le trajet : tirez-le vers la rue où vous voulez passer ; un point de passage est créé là où vous lâchez. Tirez un point de passage pour le déplacer, touchez-le pour le retirer.</li>
-      <li>Éviter un passage : touchez le trajet, puis « Éviter ce passage » (environ 50 m de part et d’autre) ; cela vaut tant que le départ et l’arrivée ne changent pas.</li>
       <li>Entre 22 h et 6 h, le bruit pris en compte est le bruit de nuit.</li>
       <li>Sécurité : les pistes cyclables séparées de la circulation et les rues à 30 km/h sont préférées ; chaque feu, chaque traversée de grand axe et chaque accident de vélo recensé de 2020 à 2024 rend le passage plus coûteux.</li>
       <li>Voies privées exclues ; sens uniques et double-sens cyclables respectés. Là où le vélo est interdit mais la marche permise, la durée est comptée au pas.</li>
       <li>Lieux clos (stades, campus, hôpitaux, cimetières, parcs la nuit) : empruntés seulement s’il n’existe aucun autre chemin, et signalés sur la carte. Les horaires d’ouverture connus sont respectés.</li>
       <li>Points utiles : fontaines, stations de réparation et magasins de cycles à moins de 40 m du trajet ; arceaux vélo à moins de 150 m de l’arrivée.</li>
-      <li>Partager : l’adresse de la page contient le départ, l’arrivée et les points de passage. Télécharger : fichier GPX, KML ou GeoJSON du trajet exact.</li>
-      <li>Hors ligne : la page et les zones déjà consultées restent disponibles sans réseau (sauf le fond de carte et la recherche d’adresses).</li>
     </ul>
   </details>
 
@@ -305,18 +308,13 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
       <li>Accidents : ONISR, accidents corporels de la circulation 2020 à 2024, Licence Ouverte.</li>
       <li>Routes, accès, points utiles et fond de carte : © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>, licence ODbL, octobre 2026.</li>
       <li>Adresses : Base Adresse Nationale et IGN (Géoplateforme). Lieux et enseignes : Photon (komoot). Contours des départements : IGN.</li>
-      <li>Une rue refaite, fermée ou aménagée depuis peut avoir changé.</li>
     </ul>
   </details>
 
   <details>
     <summary>Vie privée</summary>
     <ul>
-      <li>Votre position reste dans votre navigateur. Le trajet est calculé sur votre appareil.</li>
-      <li>Ce que vous tapez dans Départ et Arrivée est envoyé à l’IGN et à Photon (komoot) pour proposer des lieux, avec un point de référence pour les classer par proximité.</li>
-      <li>Le lien de partage contient les coordonnées du départ et de l’arrivée : ne le partagez qu’avec des personnes de confiance si l’un des points est votre domicile.</li>
-      <li>Les fichiers de trace sont créés dans votre navigateur : rien n’est envoyé.</li>
-      <li>Les favoris Maison et Travail sont gardés dans votre navigateur, sur cet appareil uniquement.</li>
+      <li>Votre position, vos traces et vos lieux favoris restent dans votre navigateur.</li>
       <li class="cfwa" hidden>Mesure d’audience anonyme, sans cookie : Cloudflare Web Analytics.</li>
     </ul>
   </details>
@@ -327,38 +325,36 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
       <li>Éditeur : particulier, à titre non professionnel. Conformément à l’article 6 de la loi pour la confiance dans l’économie numérique (LCEN), son identité est communiquée à l’hébergeur.</li>
       <li>Hébergeur : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.</li>
       <li>Données du site (dossier tuiles) : base de données dérivée d’OpenStreetMap, mise à disposition sous licence <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>, © contributeurs OpenStreetMap, avec des données du Cerema, de la DRIEAT Île-de-France, de la DGAC, de l’ONISR et des agences de surveillance de l’air citées plus haut.</li>
-      <li>Données des agences de surveillance de l’air : publiées en données ouvertes, réutilisées avec mention de la source ; conditions précises de réutilisation à confirmer auprès de chaque agence.</li>
+      <li>Données des agences de surveillance de l’air : publiées en données ouvertes, réutilisées avec mention de la source.</li>
       <li>Fond de carte : tuiles OpenStreetMap, selon leur politique d’usage.</li>
     </ul>
   </details>
   </div>
 
   <div class="en">
+  <div class="cle">
+    <p><b>Change the route</b>: drag it to the street you want to use; a waypoint is created where you let go. Tap it to remove it.</p>
+    <p><b>Avoid a section</b>: tap the route, then “Avoid this section” (about 50 m each way); it holds as long as the start and destination stay the same.</p>
+  </div>
+
   <details>
     <summary>Good to know</summary>
-    <p>Oncyal is a decision aid, in beta. Do not rely on this data 100 %.</p>
     <ul>
       <li>These are models and estimates, not street measurements.</li>
       <li>Surface condition and path safety are not assessed.</li>
-      <li>Follow road signs and stay alert. On pedestrian ways, ride at walking pace or push your bike.</li>
-      <li>Departments covered: <span class="couv"></span>.</li>
     </ul>
   </details>
 
   <details>
     <summary>Route</summary>
-    <p>Each street has a cycling time. Oncyal adds penalties when a street is noisy or polluted, then looks for the route with the lowest total (A* algorithm). A single route is offered: the quietest.</p>
+    <p>Each street has a cycling time. Oncyal adds penalties when a street is noisy or polluted, then looks for the route with the lowest total (A* algorithm).</p>
     <ul>
       <li>Route colours: green, quiet; yellow, medium; red, noisy (68 dB and above, 62 dB at night) or among the most polluted streets nearby.</li>
-      <li>Change the route: drag it to the street you want to use; a waypoint is created where you let go. Drag a waypoint to move it, tap it to remove it.</li>
-      <li>Avoid a section: tap the route, then “Avoid this section” (about 50 m each way); it holds as long as the start and destination stay the same.</li>
       <li>Between 10 pm and 6 am, the noise used is night noise.</li>
       <li>Safety: cycle tracks separated from traffic and 30 km/h streets are preferred; each traffic light, each major road crossing and each bike accident recorded from 2020 to 2024 makes a section costlier.</li>
       <li>Private roads excluded; one-way streets and contraflow cycling respected. Where cycling is forbidden but walking allowed, time is counted at walking pace.</li>
       <li>Enclosed places (sports grounds, campuses, hospitals, cemeteries, parks at night): only used when there is no other way, and flagged on the map. Known opening hours are respected.</li>
       <li>Useful points: drinking water, repair stations and bike shops within 40 m of the route; bike parking within 150 m of the destination.</li>
-      <li>Share: the page address holds the start, destination and waypoints. Download: GPX, KML or GeoJSON file of the exact route.</li>
-      <li>Offline: the page and the areas already viewed stay available without a connection (except the base map and address search).</li>
     </ul>
   </details>
 
@@ -382,18 +378,13 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
       <li>Accidents: ONISR, road injury accidents 2020 to 2024, Licence Ouverte.</li>
       <li>Roads, access, useful points and base map: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL licence, October 2026.</li>
       <li>Addresses: Base Adresse Nationale and IGN (Géoplateforme). Places and shops: Photon (komoot). Department boundaries: IGN.</li>
-      <li>A street rebuilt, closed or redesigned since then may have changed.</li>
     </ul>
   </details>
 
   <details>
     <summary>Privacy</summary>
     <ul>
-      <li>Your location stays in your browser. The route is calculated on your device.</li>
-      <li>What you type in Start and Destination is sent to IGN and Photon (komoot) to suggest places, with a reference point to sort them by distance.</li>
-      <li>The share link contains the start and destination coordinates: only share it with people you trust if one of the points is your home.</li>
-      <li>Track files are created in your browser: nothing is sent.</li>
-      <li>Home and Work favourites are kept in your browser, on this device only.</li>
+      <li>Your location, your tracks and your favourite places stay in your browser.</li>
       <li class="cfwa" hidden>Anonymous, cookie-free audience measurement: Cloudflare Web Analytics.</li>
     </ul>
   </details>
@@ -404,7 +395,7 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
       <li>Publisher: private individual, non-professional. In accordance with article 6 of the French LCEN law, their identity has been provided to the host.</li>
       <li>Host: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States.</li>
       <li>Site data (tiles folder): database derived from OpenStreetMap, made available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> licence, © OpenStreetMap contributors, with data from Cerema, DRIEAT Île-de-France, DGAC, ONISR and the air monitoring agencies listed above.</li>
-      <li>Air monitoring agencies’ data: published as open data, reused with attribution; exact reuse terms to be confirmed with each agency.</li>
+      <li>Air monitoring agencies’ data: published as open data, reused with attribution.</li>
       <li>Base map: OpenStreetMap tiles, under their usage policy.</li>
     </ul>
   </details>
@@ -449,8 +440,6 @@ var ready = Promise.all([
     x0 = Math.min(x0, bx); x1 = Math.max(x1, bx + c - 1); y0 = Math.min(y0, by); y1 = Math.max(y1, by + c - 1);
   }
   COV = L.latLngBounds([y0 * TS[1], x0 * TS[0]], [(y1 + 1) * TS[1], (x1 + 1) * TS[0]]);
-  var couv = DEPS.map(function (d) { return d[1] + ' (' + d[0] + ')'; }).join(', ');
-  Array.prototype.forEach.call(document.querySelectorAll('.couv'), function (el) { el.textContent = couv; });
   map.fitBounds(COV, { padding: [10, 10], animate: false });
 }).catch(function (e) {
   var s = $('gs'); s.hidden = false; s.textContent = T('Les données n’ont pas pu être chargées (' + e.message + '). Rechargez la page.', 'The data could not be loaded (' + e.message + '). Please reload the page.');
@@ -504,7 +493,7 @@ var hl = L.layerGroup().addTo(map);
    - départ et arrivée accrochés au point le plus proche sur la rue (nœuds virtuels), pas au carrefour le plus proche. */
 var SP = { primary: [4.2, 1.3], secondary: [4.4, 1.3], tertiary: [4.6, 1.35], unclassified: [4.6, 1.35], residential: [4.6, 1.4], living_street: [4.2, 1.4], service: [3.8, 1.4], pedestrian: [2.2, 1.4], cycleway: [5.2, 1.4], footway: [2.4, 1.4], path: [2.8, 1.2], track: [3.4, 1.3], bridleway: [2.6, 1.2], steps: [0.6, 0.7] };
 var HWN = Object.keys(SP), HWI = {}; HWN.forEach(function (h, i) { HWI[h] = i; });
-var PATHY = { footway: 1, path: 1, track: 1, bridleway: 1, steps: 1, pedestrian: 1 }, BC = ['#1dd1a1', '#feca57', '#ff6b6b'], GW = [1, 1, 1];
+var PATHY = { footway: 1, path: 1, track: 1, bridleway: 1, steps: 1, pedestrian: 1 }, BC = ['#12b886', '#f2b100', '#e8423a'], GW = [1, 1, 1];
 var MAXD = 25000;   // distance maximale à vol d'oiseau (m)
 /* Pénalités (multiplient la durée de parcours d'une rue) :
    - relatives : rue comparée aux rues de la zone (0 = parmi les 10 % les plus calmes, 1 = parmi les 10 % les plus exposées) ;
@@ -1136,7 +1125,20 @@ function alertes(r) {
 /* Téléchargement de la trace, créée dans le navigateur (rien n'est envoyé) :
    GPX (universel : Geovelo, Komoot, OsmAnd, compteurs GPS), KML (Google My Maps, Google Earth, Organic Maps),
    GeoJSON (uMap, outils de cartographie). */
-var TRACES = [];
+var TRACES = [], TXT = {};
+/* Sur téléphone, « Télécharger » ouvre le menu de partage : la trace part directement vers l'application choisie
+   (Komoot, OsmAnd...) sans s'empiler dans le dossier Téléchargements. Ailleurs, téléchargement classique. */
+function envoyerTrace(ev, k) {
+  var t = TXT[k]; if (!t || !navigator.canShare || !matchMedia('(pointer: coarse)').matches) return true;
+  var fi; try { fi = new File([t[0]], 'oncyal-trajet.' + k, { type: t[1] }); } catch (e) { return true; }
+  if (!navigator.canShare({ files: [fi] })) return true;
+  ev.preventDefault();
+  navigator.share({ files: [fi], title: 'Oncyal' }).catch(function (e) {
+    if (e && e.name === 'AbortError') return;                // l'utilisateur a fermé le menu
+    var a = document.createElement('a'); a.href = ev.currentTarget ? ev.currentTarget.href : URL.createObjectURL(fi); a.download = fi.name; a.click();
+  });
+  return false;
+}
 function traces(r) {
   var all = []; r.m.runs.forEach(function (x) { x.ll.forEach(function (p) { var q = all[all.length - 1]; if (!q || q[0] !== p[0] || q[1] !== p[1]) all.push(p); }); });
   TRACES.forEach(function (u) { URL.revokeObjectURL(u); }); TRACES = [];
@@ -1149,6 +1151,7 @@ function traces(r) {
     + all.map(function (p) { return f6(p[1]) + ',' + f6(p[0]) + ',0'; }).join('\n') + '\n</coordinates></LineString></Placemark></Document></kml>\n';
   var geojson = JSON.stringify({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: { name: nom, longueur_m: Math.round(r.m.len) },
     geometry: { type: 'LineString', coordinates: all.map(function (p) { return [+f6(p[1]), +f6(p[0])]; }) } }] });
+  TXT = { gpx: [gpx, 'application/gpx+xml'], kml: [kml, 'application/vnd.google-earth.kml+xml'], geojson: [geojson, 'application/geo+json'] };
   var u = function (txt, type) { var x = URL.createObjectURL(new Blob([txt], { type: type })); TRACES.push(x); return x; };
   return { gpx: u(gpx, 'application/gpx+xml'), kml: u(kml, 'application/vnd.google-earth.kml+xml'), geojson: u(geojson, 'application/geo+json') };
 }
@@ -1186,7 +1189,7 @@ function lireURL() {
 /* ---------- Points utiles (OpenStreetMap, poi.py), lus dans les tuiles ----------
    Fontaines, stations de réparation et magasins de cycles : à moins de 40 m du trajet.
    Arceaux vélo : seulement autour de l'arrivée (150 m), là où l'on gare son vélo. */
-var POIC = ['#4fd1ff', '#c3a6ff', '#ffb35c', '#7be0a6'];
+var POIC = ['#1c9be0', '#8a63d2', '#e8871e', '#2fae6b'];
 function pointsUtiles(all) {
   var noms = [T('Fontaine', 'Drinking water'), T('Arceaux vélo', 'Bike parking'), T('Station de réparation', 'Repair station'), T('Magasin de cycles', 'Bike shop')];
   var cx = Math.cos(all[0][0] * Math.PI / 180) * 111320, bb = L.latLngBounds(all).pad(0.02), nb = [0, 0, 0, 0];
@@ -1204,7 +1207,7 @@ function pointsUtiles(all) {
       if (best > 40) return;
     }
     nb[q[2]]++;
-    routeGroup.addLayer(L.circleMarker([q[0], q[1]], { radius: 5, color: '#08131d', weight: 2, fillColor: POIC[q[2]], fillOpacity: 1 })
+    routeGroup.addLayer(L.circleMarker([q[0], q[1]], { radius: 5, color: '#15222d', weight: 2, fillColor: POIC[q[2]], fillOpacity: 1 })
       .bindTooltip(noms[q[2]] + (q[3] ? ' · ' + q[3] : ''), { direction: 'top', offset: [0, -4] }));
   });
   var el = $('poij'), txt = [];
@@ -1235,16 +1238,16 @@ function showRoutes(sel, rapide) {
     + '<div class="sig">' + T('Tirez le trajet pour le faire passer ailleurs. Touchez-le pour éviter un passage.', 'Drag the route to send it another way. Tap it to avoid a section.')
     + (EVITE.size ? ' <a href="#" onclick="oublierEvites();return false">' + T('Annuler les passages évités', 'Undo avoided sections') + '</a>' : '') + '</div>'
     + '<div id="dl" class="dl" hidden>'
-    + '<a class="fm" href="' + u.gpx + '" download="oncyal-trajet.gpx"><b>GPX</b><span>Geovelo, Komoot, OsmAnd, Organic Maps, Garmin, Wahoo</span></a>'
-    + '<a class="fm" href="' + u.kml + '" download="oncyal-trajet.kml"><b>KML</b><span>Google My Maps, Google Earth, Organic Maps</span></a>'
-    + '<a class="fm" href="' + u.geojson + '" download="oncyal-trajet.geojson"><b>GeoJSON</b><span>uMap, QGIS, ' + T('outils de cartographie', 'mapping tools') + '</span></a>'
+    + '<a class="fm" href="' + u.gpx + '" download="oncyal-trajet.gpx" onclick="return envoyerTrace(event, \'gpx\')"><b>GPX</b><span>Geovelo, Komoot, OsmAnd, Organic Maps, Garmin, Wahoo</span></a>'
+    + '<a class="fm" href="' + u.kml + '" download="oncyal-trajet.kml" onclick="return envoyerTrace(event, \'kml\')"><b>KML</b><span>Google My Maps, Google Earth, Organic Maps</span></a>'
+    + '<a class="fm" href="' + u.geojson + '" download="oncyal-trajet.geojson" onclick="return envoyerTrace(event, \'geojson\')"><b>GeoJSON</b><span>uMap, QGIS, ' + T('outils de cartographie', 'mapping tools') + '</span></a>'
     + '</div>';
   $('sum').hidden = false;
   var narrow = window.innerWidth <= 640, opt = { paddingTopLeft: narrow ? [20, 80] : [40, 80], paddingBottomRight: narrow ? [20, 240] : [Math.min(300, window.innerWidth * 0.3), 50] };
   var go = function () {
     if (my !== runId || !routes.length) return;
     var trait = { lineJoin: 'round', lineCap: 'round', interactive: false };
-    var cas = L.polyline(all, Object.assign({ color: '#000', weight: 11, opacity: 0.5 }, trait)); routeGroup.addLayer(cas);
+    var cas = L.polyline(all, Object.assign({ color: '#1c2a36', weight: 10, opacity: 0.45 }, trait)); routeGroup.addLayer(cas);
     var runs = r.m.runs.map(function (x) { var p = L.polyline(x.ll, Object.assign({ color: BC[x.b], weight: 6, opacity: 0.95 }, trait)); routeGroup.addLayer(p); return p; });
     // prise large et invisible par-dessus le trajet : c'est elle qu'on attrape pour tirer, ou qu'on touche pour éviter un passage
     r.m.runs.forEach(function (x) { var p = L.polyline(x.ll, { color: '#000', weight: 30, opacity: 0, lineJoin: 'round', lineCap: 'round' }); routeGroup.addLayer(p); p.on('click', proposerEviter); accrocher(p, x.leg); });
@@ -1275,9 +1278,9 @@ var VIDE = T('Aucun lieu ni adresse trouvé dans la zone couverte.', 'No place o
 /* Point de référence pour classer les lieux par proximité : l'autre point déjà placé, sinon ma position, sinon le centre de la carte. */
 function biasPt() { return pts.start || pts.end || MYPOS || map.getCenter(); }
 var PIN = {
-  start: '<svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="8" fill="#0e1418" stroke="#16a0e6" stroke-width="3"/><circle cx="14" cy="14" r="2.5" fill="#16a0e6"/></svg>',
-  via: '<svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="6.5" fill="#16a0e6" stroke="#08131d" stroke-width="2.5"/></svg>',
-  end: '<svg width="28" height="28" viewBox="0 0 28 28"><path d="M14 27C14 27 5 17.5 5 11.5a9 9 0 0 1 18 0C23 17.5 14 27 14 27z" fill="#16a0e6"/><circle cx="14" cy="11.5" r="3.4" fill="#0e1418"/></svg>'
+  start: '<svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="8" fill="#ffffff" stroke="#0a7fc2" stroke-width="3"/><circle cx="14" cy="14" r="2.5" fill="#0a7fc2"/></svg>',
+  via: '<svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="6.5" fill="#0a7fc2" stroke="#ffffff" stroke-width="2.5"/></svg>',
+  end: '<svg width="28" height="28" viewBox="0 0 28 28"><path d="M14 27C14 27 5 17.5 5 11.5a9 9 0 0 1 18 0C23 17.5 14 27 14 27z" fill="#0a7fc2" stroke="#ffffff" stroke-width="1.5"/><circle cx="14" cy="11.5" r="3.4" fill="#ffffff"/></svg>'
 };
 function inCov(ll) { return !!IDX[Math.floor(ll.lng / TS[0]) + '_' + Math.floor(ll.lat / TS[1])]; }
 function setMode(m) {
