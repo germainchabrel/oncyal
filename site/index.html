@@ -96,7 +96,11 @@ input[type=text]:focus{border-color:var(--sage);outline:none}
 .evp button{display:block;width:100%;margin:6px 0 4px;padding:7px 10px;border-radius:8px;border:1px solid var(--sage);background:var(--sage);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .evp a{font-size:11px;color:var(--mute)}
 .sig:hover{color:var(--sage)}
-#sum .app button+button{flex:0 0 auto;background:transparent;color:var(--ink);border-color:var(--line2)}
+#sum .app button.sec{flex:0 0 auto;background:transparent;color:var(--ink);border-color:var(--line2)}
+#sum .app button.ico{flex:0 0 38px;padding:0;display:grid;place-items:center;background:#fff;color:#16a0e6;border-color:#9fd4f3}
+#sum .app button.ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sum .app button.go{display:flex;align-items:center;justify-content:center;gap:6px}
+#sum .app button.go svg{width:14px;height:14px;fill:currentColor;stroke:none}
 .lg{margin-left:6px;background:none;border:1px solid var(--line2);border-radius:6px;color:var(--mute);font:inherit;font-size:11px;font-weight:600;padding:2px 6px;cursor:pointer}
 .lg:hover{color:var(--sage);border-color:var(--sage)}
 html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
@@ -106,22 +110,13 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
 #sum .sc svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #sum .app{display:flex;gap:8px;margin-top:10px}
 #sum .app button{flex:1;padding:8px 10px;border-radius:8px;font:inherit;font-weight:600;font-size:13px;cursor:pointer;background:var(--sage);border:1px solid var(--sage);color:#fff}
-#sum .app button[aria-expanded=true]{background:transparent;color:var(--sage)}
+#sum .app button.sec[aria-expanded=true]{border-color:var(--sage);color:var(--sage)}
 #sum{max-width:320px}
-.dl{margin-top:10px;max-height:min(46dvh,340px);overflow-y:auto}
-.dl .fm{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:8px 10px;border-radius:8px;border:1px solid var(--line2);margin-top:6px;color:var(--ink)}
-.dl .fm b{flex:0 0 62px;font-size:13px;font-weight:600;color:var(--sage)}
-.dl .fm span{font-size:12px;color:var(--mute);line-height:1.35}
-.dl .fm:hover{border-color:var(--sage)}
+.dl{margin-top:10px}
+.dl .fmt{display:flex;gap:8px}
 .dl .fmt a{flex:1;text-align:center;text-decoration:none;padding:7px 0;border-radius:8px;font-weight:600;font-size:13px;border:1px solid var(--line2);color:var(--ink)}
 .dl .fmt a:hover{border-color:var(--sage);color:var(--sage)}
-.dl details{border-top:1px solid var(--line)}
-.dl summary{list-style:none;cursor:pointer;padding:8px 0;font-size:13px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between}
-.dl summary::-webkit-details-marker{display:none}
-.dl summary::after{content:'+';color:var(--mute);font-weight:400}
-.dl details[open] summary::after{content:'–'}
-.dl p{margin:0 0 8px;font-size:12px;line-height:1.5;color:var(--mute)}
-#md{position:fixed;z-index:1100;right:12px;bottom:22px;width:380px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 44px);overflow-y:auto;padding:0 18px 8px;animation:rise .3s ease-out both}
+#md{position:fixed;z-index:1100;right:12px;bottom:22px;box-sizing:border-box;width:418px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 44px);overflow-y:auto;padding:0 18px 8px;animation:rise .3s ease-out both}
 #md .mdh{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:var(--bg);margin:0 -18px;padding:12px 18px 10px;border-bottom:1px solid var(--line);z-index:1}
 #md .mdh h2{margin:0;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 #md .x{background:none;border:0;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:0 4px}
@@ -141,10 +136,6 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
 .md li{margin:5px 0}
 .md a{color:var(--sage)}
 
-.md .cle{margin:12px 0 4px;padding:10px 12px;border:1px solid var(--sage);border-left-width:4px;border-radius:8px;background:#eaf4fb}
-.md .cle p{margin:0;color:var(--ink)}
-.md .cle p+p{margin-top:8px}
-.md .cle b{font-weight:700;color:var(--sage)}
 
 .mode{display:flex;gap:2px;padding:2px;border:1px solid var(--line2);border-radius:8px}
 .mb{width:30px;height:24px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center}
@@ -152,8 +143,36 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
 .mb.on{background:#16a0e6;color:#fff}
 .mb:focus-visible{outline:2px solid var(--sage);outline-offset:1px}
 
+/* Guidage */
+.nav #col,.nav #br,.nav .leaflet-control-zoom,.nav .leaflet-tooltip.alert{display:none!important}
+#navh{position:fixed;z-index:1200;top:12px;left:12px;right:12px;max-width:460px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 14px;animation:rise .3s ease-out both}
+.nvi{flex:none;width:58px;height:58px;border-radius:12px;background:#16a0e6;display:grid;place-items:center}
+.nvi svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nvi.fin svg{fill:#fff;stroke:none}
+.nvt{min-width:0}
+.nvd{font-size:28px;font-weight:600;line-height:1.1;letter-spacing:.01em;color:var(--ink)}
+.nvx{font-size:16px;line-height:1.3;color:var(--ink)}
+.nvp{font-size:12px;color:var(--mute);margin-top:2px}
+.nvp:empty{display:none}
+#navb{position:fixed;z-index:1200;bottom:22px;left:12px;right:12px;max-width:460px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;animation:rise .3s ease-out both}
+.nvr{flex:1;min-width:0;display:flex;flex-direction:column}
+.nvr b{font-size:20px;font-weight:600;color:var(--ink);line-height:1.2}
+.nvr span{font-size:13px;color:var(--mute)}
+#navf{position:fixed;z-index:1200;right:12px;bottom:96px;display:flex;flex-direction:column;gap:10px}
+.nvb{width:44px;height:44px;border-radius:50%;border:1px solid #9fd4f3;background:#fff;color:#16a0e6;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:var(--sh)}
+#navb .nvb{box-shadow:none}
+.nvb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nvc svg{fill:#16a0e6}
+.nvs{padding:11px 16px;border-radius:999px;border:1px solid #f0c4bf;background:#fff;color:var(--bad);font:inherit;font-weight:600;cursor:pointer}
+.nvs.fin{background:#16a0e6;border-color:#16a0e6;color:#fff}
+.nvb:focus-visible,.nvs:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.posi{width:44px;height:44px;transition:transform .5s ease}
+.posi svg{width:44px;height:44px;display:block;overflow:visible}
+.posi .cone{transition:opacity .3s}
+
 /* Carte */
-.dk{filter:grayscale(1) brightness(1.05) contrast(.82)}
+.fond{filter:saturate(.8) brightness(1.03)}
+.fond.ign{filter:saturate(.6) brightness(1.04)}
 .pin-i{animation:drop .35s ease-out}
 .pin-i svg{display:block}
 .leaflet-tooltip.alert{background:#fdecea;border:1px solid var(--bad);color:#7a1f16;font:600 12px/1.3 ui-sans-serif,'Segoe UI',system-ui,sans-serif;padding:5px 9px;border-radius:8px;box-shadow:var(--sh);white-space:nowrap;animation:rise .4s ease-out both}
@@ -221,6 +240,12 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
     <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16l3.5-7h6.5l3 7M9 9L7.8 6.5H6M12 16l3.5-7M14 6.5h2.5"/></symbol>
     <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13.5" cy="4.2" r="1.9"/><path d="M9.5 21.5l2.6-6.2 2.4 2.7v3.5M12.1 15.3l-.9-5.3 3.1-1.4 2 3.4 2.2 1M11.2 10l-3 2.2v3.2"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></symbol>
+    <symbol id="i-go" viewBox="0 0 24 24"><path d="M12 2.5l8 19-8-4.6-8 4.6z"/></symbol>
+    <symbol id="i-centre" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7.6 2.9L13.5 21z"/></symbol>
+    <symbol id="i-vue" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-hp" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-hp0" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v14M7 18l-3-3M7 18l3-3M17 20V6M17 6l-3 3M17 6l3 3"/></symbol>
   </defs>
 </svg>
@@ -267,15 +292,21 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
   </div>
 </div>
 
+<div id="nav" hidden>
+  <div id="navh" class="card" aria-live="polite"><div class="nvi" id="nvi"></div><div class="nvt"><div class="nvd" id="nvd"></div><div class="nvx" id="nvx"></div><div class="nvp" id="nvp"></div></div></div>
+  <div id="navf">
+    <button class="nvb" id="nvc" type="button" onclick="recentrer()" title="Recentrer sur ma position" aria-label="Recentrer sur ma position" data-en-t="Recentre on my location" hidden><svg><use href="#i-centre"/></svg></button>
+    <button class="nvb" id="nvo" type="button" onclick="vueEnsemble()" title="Voir tout le trajet restant" aria-label="Voir tout le trajet restant" data-en-t="Show the rest of the route"><svg><use href="#i-vue"/></svg></button>
+  </div>
+  <div id="navb" class="card"><div class="nvr"><b id="nvr1"></b><span id="nvr2"></span></div>
+    <button class="nvb" id="nvv" type="button" onclick="basculerVoix()" title="Annonces vocales" aria-label="Annonces vocales" data-en-t="Voice announcements"><svg><use href="#i-hp"/></svg></button>
+    <button class="nvs" id="nvs" type="button" onclick="arreterNav()" data-en="Stop">Arrêter</button></div>
+</div>
+
 <div id="md" class="card md" role="dialog" aria-label="Métadonnées" data-en-t="Metadata" hidden>
   <div class="mdh"><h2 data-en="Metadata">Métadonnées</h2><button class="x" type="button" onclick="openMd(false)" aria-label="Fermer" data-en-t="Close">×</button></div>
 
   <div class="fr">
-  <div class="cle">
-    <p><b>Modifier le trajet</b> : tirez-le vers la rue où vous voulez passer ; un point de passage est créé là où vous lâchez. Touchez-le pour le retirer.</p>
-    <p><b>Éviter un passage</b> : touchez le trajet, puis « Éviter ce passage » (environ 50 m de part et d’autre) ; cela vaut tant que le départ et l’arrivée ne changent pas.</p>
-  </div>
-
   <details>
     <summary>Itinéraire</summary>
     <p>Chaque rue a une durée de parcours, à vélo ou à pied selon le mode choisi en haut à gauche. Oncyal y ajoute des pénalités quand la rue est bruyante ou polluée, puis cherche le trajet dont le total est le plus faible (algorithme A*).</p>
@@ -287,6 +318,8 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
       <li>Voies privées exclues dans les deux modes.</li>
       <li>Lieux clos (stades, campus, hôpitaux, cimetières, parcs la nuit) : empruntés seulement s’il n’existe aucun autre chemin, et signalés sur la carte. Les horaires d’ouverture connus sont respectés.</li>
       <li>Points utiles : fontaines, stations de réparation et magasins de cycles à moins de 40 m du trajet ; arceaux vélo à moins de 150 m de l’arrivée. À pied, seulement les fontaines.</li>
+      <li>Guidage : « Démarrer » suit votre position et annonce chaque changement de direction, à l’écran et à voix haute (bouton haut-parleur). La carte vous suit tant que vous ne la déplacez pas ; le bouton de position la recentre. Si vous quittez le trajet, il est recalculé depuis votre position. L’écran reste allumé pendant le guidage. Votre position n’est envoyée nulle part.</li>
+      <li>Le fond de carte change avec le mode : carte vélo CyclOSM (pistes et bandes cyclables) à vélo, Plan IGN (monuments et lieux à visiter) à pied.</li>
     </ul>
   </details>
 
@@ -308,7 +341,7 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
       <li>Bruit : Cerema, cartes de bruit stratégiques 2022 ; pour la métropole du Grand Paris, cartes publiées par la DRIEAT Île-de-France ; DGAC, plans d’exposition au bruit des aérodromes. Licence Ouverte.</li>
       <li>Air : cartes annuelles de dioxyde d’azote des agences régionales. 2025 : Atmo Auvergne-Rhône-Alpes, Airparif, Atmo Nouvelle-Aquitaine, Air Pays de la Loire, Atmo Normandie, Atmo Hauts-de-France, Atmo Grand Est, Atmo Bourgogne-Franche-Comté, Lig’Air, Qualitair Corse, Atmo Occitanie (agglomérations). 2024 : AtmoSud. 2023 : Air Breizh. 2017 : Atmo Occitanie (reste de la région).</li>
       <li>Accidents : ONISR, accidents corporels de la circulation 2020 à 2024, Licence Ouverte.</li>
-      <li>Routes, accès, points utiles et fond de carte : © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>, licence ODbL, octobre 2026.</li>
+      <li>Routes, accès et points utiles : © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>, licence ODbL, octobre 2026.</li>
       <li>Adresses : Base Adresse Nationale et IGN (Géoplateforme). Lieux et enseignes : Photon (komoot). Contours des départements : IGN.</li>
     </ul>
   </details>
@@ -320,17 +353,12 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
       <li>Hébergeur : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.</li>
       <li>Données du site (dossier tuiles) : base de données dérivée d’OpenStreetMap, mise à disposition sous licence <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>, © contributeurs OpenStreetMap, avec des données du Cerema, de la DRIEAT Île-de-France, de la DGAC, de l’ONISR et des agences de surveillance de l’air citées plus haut.</li>
       <li>Données des agences de surveillance de l’air : publiées en données ouvertes, réutilisées avec mention de la source.</li>
-      <li>Fond de carte : tuiles OpenStreetMap, selon leur politique d’usage.</li>
+      <li>Fonds de carte : à vélo, <a href="https://www.cyclosm.org" target="_blank" rel="noopener">CyclOSM</a>, servi par OpenStreetMap France (© contributeurs OpenStreetMap) ; à pied, Plan IGN (Géoplateforme de l’IGN, Licence Ouverte).</li>
     </ul>
   </details>
   </div>
 
   <div class="en">
-  <div class="cle">
-    <p><b>Change the route</b>: drag it to the street you want to use; a waypoint is created where you let go. Tap it to remove it.</p>
-    <p><b>Avoid a section</b>: tap the route, then “Avoid this section” (about 50 m each way); it holds as long as the start and destination stay the same.</p>
-  </div>
-
   <details>
     <summary>Route</summary>
     <p>Each street has a travel time, by bike or on foot depending on the mode chosen at the top left. Oncyal adds penalties when a street is noisy or polluted, then looks for the route with the lowest total (A* algorithm).</p>
@@ -342,6 +370,8 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
       <li>Private roads excluded in both modes.</li>
       <li>Enclosed places (sports grounds, campuses, hospitals, cemeteries, parks at night): only used when there is no other way, and flagged on the map. Known opening hours are respected.</li>
       <li>Useful points: drinking water, repair stations and bike shops within 40 m of the route; bike parking within 150 m of the destination. On foot, drinking water only.</li>
+      <li>Guidance: “Start” follows your location and announces each change of direction, on screen and aloud (speaker button). The map follows you until you move it; the location button recentres it. If you leave the route, it is recalculated from where you are. The screen stays on during guidance. Your location is not sent anywhere.</li>
+      <li>The base map changes with the mode: CyclOSM cycling map (cycle tracks and lanes) by bike, Plan IGN (monuments and places to visit) on foot.</li>
     </ul>
   </details>
 
@@ -363,7 +393,7 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
       <li>Noise: Cerema, strategic noise maps 2022; for the Greater Paris metropolis, maps published by DRIEAT Île-de-France; DGAC, airfield noise exposure plans. Licence Ouverte.</li>
       <li>Air: annual nitrogen dioxide maps from the regional agencies. 2025: Atmo Auvergne-Rhône-Alpes, Airparif, Atmo Nouvelle-Aquitaine, Air Pays de la Loire, Atmo Normandie, Atmo Hauts-de-France, Atmo Grand Est, Atmo Bourgogne-Franche-Comté, Lig’Air, Qualitair Corse, Atmo Occitanie (urban areas). 2024: AtmoSud. 2023: Air Breizh. 2017: Atmo Occitanie (rest of the region).</li>
       <li>Accidents: ONISR, road injury accidents 2020 to 2024, Licence Ouverte.</li>
-      <li>Roads, access, useful points and base map: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL licence, October 2026.</li>
+      <li>Roads, access and useful points: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL licence, October 2026.</li>
       <li>Addresses: Base Adresse Nationale and IGN (Géoplateforme). Places and shops: Photon (komoot). Department boundaries: IGN.</li>
     </ul>
   </details>
@@ -375,7 +405,7 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
       <li>Host: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States.</li>
       <li>Site data (tiles folder): database derived from OpenStreetMap, made available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> licence, © OpenStreetMap contributors, with data from Cerema, DRIEAT Île-de-France, DGAC, ONISR and the air monitoring agencies listed above.</li>
       <li>Air monitoring agencies’ data: published as open data, reused with attribution.</li>
-      <li>Base map: OpenStreetMap tiles, under their usage policy.</li>
+      <li>Base maps: by bike, <a href="https://www.cyclosm.org" target="_blank" rel="noopener">CyclOSM</a>, served by OpenStreetMap France (© OpenStreetMap contributors); on foot, Plan IGN (IGN Géoplateforme, Licence Ouverte).</li>
     </ul>
   </details>
   </div>
@@ -400,7 +430,20 @@ function say(c, t) { var s = $('rs'); s.className = 'msg card ' + c; s.textConte
 /* ---------- Carte et fonds ---------- */
 var map = L.map('map', { zoomControl: false }).setView([43.95, 7.1], 9);
 L.control.zoom({ position: 'bottomleft' }).addTo(map);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'dk', attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>' }).addTo(map);
+/* Fond de carte selon le mode : carte vélo CyclOSM (OpenStreetMap France) à vélo, Plan IGN à pied (lieux à visiter, monuments). */
+var OSMC = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+var FONDS = {
+  velo: L.tileLayer('https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png', { subdomains: 'abc', maxZoom: 20, className: 'fond',
+    attribution: '<a href="https://www.cyclosm.org" target="_blank" rel="noopener">CyclOSM</a> · OSM France · ' + OSMC }),
+  pied: L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+    { maxZoom: 19, className: 'fond ign', attribution: '<a href="https://www.ign.fr" target="_blank" rel="noopener">Plan IGN</a> · ' + OSMC })
+};
+function majFond() {
+  var f = FONDS[MODE === 'pied' ? 'pied' : 'velo'];
+  if (map.hasLayer(f)) return;
+  Object.keys(FONDS).forEach(function (k) { if (FONDS[k] !== f) map.removeLayer(FONDS[k]); });
+  f.addTo(map); f.bringToBack();
+}
 var COV = null;
 
 /* ---------- Données : index, types de voies, lecture d'une zone ---------- */
@@ -857,7 +900,7 @@ function cleArete(g, e) {
 var DRAGUE = 0;
 function proposerEviter(ev) {
   L.DomEvent.stopPropagation(ev);
-  if (Date.now() - DRAGUE < 500) return;                    // fin d'un tirage du trajet : ce n'est pas un appui
+  if (NAV || Date.now() - DRAGUE < 500) return;                    // fin d'un tirage du trajet : ce n'est pas un appui
   var ll = ev.latlng, div = L.DomUtil.create('div', 'evp');
   div.innerHTML = '<button type="button">' + T('Éviter ce passage', 'Avoid this section') + '</button>';
   div.querySelector('button').onclick = function () { map.closePopup(); eviterIci(ll); };
@@ -894,10 +937,10 @@ function dessinerVias() {
 function accrocher(layer, leg) {
   var el = layer.getElement(); if (!el) return;
   el.style.touchAction = 'none'; el.style.cursor = 'grab';
-  el.addEventListener('mousedown', function (ev) { ev.stopPropagation(); ev.preventDefault(); });      // la carte ne doit pas se déplacer
-  el.addEventListener('touchstart', function (ev) { ev.stopPropagation(); }, { passive: true });
+  el.addEventListener('mousedown', function (ev) { if (NAV) return; ev.stopPropagation(); ev.preventDefault(); });      // la carte ne doit pas se déplacer
+  el.addEventListener('touchstart', function (ev) { if (NAV) return; ev.stopPropagation(); }, { passive: true });
   el.addEventListener('pointerdown', function (ev) {
-    if (ev.button > 0 || ev.isPrimary === false) return;
+    if (NAV || ev.button > 0 || ev.isPrimary === false) return;
     ev.stopPropagation();
     var x0 = ev.clientX, y0 = ev.clientY, fant = null, my = runId;
     function ici(e) { return map.mouseEventToLatLng(e); }
@@ -1002,6 +1045,18 @@ async function lancerTests() {
   if (DEPS.some(function (d) { return d[0] === '69'; })) {
     var rf = await trajet([45.7578, 4.8320], [45.7772, 4.8520]);
     cas('Lyon, arrivée dans le parc de la Tête d’Or : trajet trouvé, que le parc soit ouvert ou fermé', !!rf, rf ? (rf.m.len / 1000).toFixed(1) + ' km' + ($('rs').textContent ? ' · ' + $('rs').textContent : ' · parc ouvert') : 'pas de trajet : ' + $('rs').textContent);
+  }
+  // guidage : consignes repérées, position suivie le long du trajet, arrivée détectée (sans GPS)
+  var rg = await trajet([43.6950, 7.2650], [43.7190, 7.2760]);
+  if (rg) {
+    demarrerNav(true); var nm = NAV.M.length - 1, sv = 0, prog = true, sPrec = -1;
+    while (sv <= NAV.Dt && NAV && !NAV.fini) { var pg = NAV.en(sv); navPos(pg[0], pg[1], 5, null, null); if (NAV.s < sPrec - 1) prog = false; sPrec = NAV.s; sv += 15; }
+    var finOk = NAV && NAV.fini; arreterNav(true);
+    cas('Guidage : consignes repérées et position suivie jusqu’à l’arrivée', nm >= 2 && prog && finOk, nm + ' changements de direction, ' + (finOk ? 'arrivée détectée' : 'arrivée non détectée'));
+    demarrerNav(true); var hp = NAV.en(NAV.Dt / 2), q = L.latLng(hp[0], hp[1] - 0.0018), lp = map.latLngToLayerPoint(q), bru = Infinity;
+    for (var kq = 0; kq < NAV.P.length - 1; kq++) bru = Math.min(bru, q.distanceTo(map.layerPointToLatLng(L.LineUtil.closestPointOnSegment(lp, map.latLngToLayerPoint(NAV.P[kq]), map.latLngToLayerPoint(NAV.P[kq + 1])))));
+    NAV.i = 0; navPos(q.lat, q.lng, 5, null, null); var dv = NAV.dev; arreterNav(true);
+    cas('Guidage : écart au trajet mesuré', dv > 20 && Math.abs(dv - bru) < 3, Math.round(dv) + ' m (vérification : ' + Math.round(bru) + ' m)');
   }
   // mode à pied : trajet trouvé, jamais sur une piste cyclable
   MODE = 'pied';
@@ -1145,7 +1200,7 @@ function traces(r) {
   var all = []; r.m.runs.forEach(function (x) { x.ll.forEach(function (p) { var q = all[all.length - 1]; if (!q || q[0] !== p[0] || q[1] !== p[1]) all.push(p); }); });
   TRACES.forEach(function (u) { URL.revokeObjectURL(u); }); TRACES = [];
   var nom = 'Oncyal - itinéraire au calme', f6 = function (v) { return v.toFixed(6); };
-  var gpx = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Oncyal 06" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>' + nom + '</name><trkseg>\n'
+  var gpx = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Oncyal" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>' + nom + '</name><trkseg>\n'
     + all.map(function (p) { return '<trkpt lat="' + f6(p[0]) + '" lon="' + f6(p[1]) + '"/>'; }).join('\n') + '\n</trkseg></trk>\n</gpx>\n';
   var kml = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>' + nom + '</name>'
     + '<Style id="t"><LineStyle><color>ffe6a016</color><width>5</width></LineStyle></Style>'
@@ -1164,6 +1219,7 @@ function choisirMode(m, silencieux) {
   MODE = m === 'pied' ? 'pied' : 'velo';
   ['velo', 'pied'].forEach(function (k) { var b = $('m-' + k); b.classList.toggle('on', k === MODE); b.setAttribute('aria-pressed', k === MODE); });
   try { localStorage.setItem('oncyal_mode', MODE); } catch (e) {}
+  majFond();
   if (!silencieux && pts.start && pts.end) computeRoute();
 }
 function majURL() {
@@ -1244,15 +1300,17 @@ function showRoutes(sel, rapide) {
     + ligne('air', T('Air', 'Air'), motA, isNaN(no) ? '' : 'NO₂ ' + (no < 9.5 ? T('inférieur à 10', 'below 10') : Math.round(no)) + ' µg/m³')
     + '<div class="leg">' + puce(BC[0], T('calme', 'quiet')) + puce(BC[1], T('moyen', 'medium')) + puce(BC[2], T('bruyant ou pollué', 'noisy or polluted')) + '</div>'
     + '<div id="poij" class="poij" hidden></div>'
-    + '<div class="app"><button class="go" id="dlb" type="button" onclick="voletDl()" aria-expanded="false" aria-controls="dl">' + T('Télécharger', 'Download') + '</button>'
-    + '<button type="button" onclick="partager()">' + T('Partager', 'Share') + '</button></div>'
+    + '<div class="app"><button class="go" type="button" onclick="demarrerNav()"><svg><use href="#i-go"/></svg>' + T('Démarrer', 'Start') + '</button>'
+    + '<button class="sec" id="dlb" type="button" onclick="voletDl()" aria-expanded="false" aria-controls="dl">' + T('Télécharger', 'Download') + '</button>'
+    + '<button class="ico" type="button" onclick="partager()" title="' + T('Partager', 'Share') + '" aria-label="' + T('Partager', 'Share') + '"><svg><use href="#i-share"/></svg></button></div>'
+    + '<div id="dl" class="dl" hidden><div class="fmt">'
+    + '<a href="' + u.gpx + '" download="oncyal-trajet.gpx" onclick="return envoyerTrace(event, \'gpx\')">GPX</a>'
+    + '<a href="' + u.kml + '" download="oncyal-trajet.kml" onclick="return envoyerTrace(event, \'kml\')">KML</a>'
+    + '<a href="' + u.geojson + '" download="oncyal-trajet.geojson" onclick="return envoyerTrace(event, \'geojson\')">GeoJSON</a>'
+    + '</div></div>'
     + '<div class="sig">' + T('Tirez le trajet pour le faire passer ailleurs. Touchez-le pour éviter un passage.', 'Drag the route to send it another way. Tap it to avoid a section.')
     + (EVITE.size ? ' <a href="#" onclick="oublierEvites();return false">' + T('Annuler les passages évités', 'Undo avoided sections') + '</a>' : '') + '</div>'
-    + '<div id="dl" class="dl" hidden>'
-    + '<a class="fm" href="' + u.gpx + '" download="oncyal-trajet.gpx" onclick="return envoyerTrace(event, \'gpx\')"><b>GPX</b><span>Geovelo, Komoot, OsmAnd, Organic Maps, Garmin, Wahoo</span></a>'
-    + '<a class="fm" href="' + u.kml + '" download="oncyal-trajet.kml" onclick="return envoyerTrace(event, \'kml\')"><b>KML</b><span>Google My Maps, Google Earth, Organic Maps</span></a>'
-    + '<a class="fm" href="' + u.geojson + '" download="oncyal-trajet.geojson" onclick="return envoyerTrace(event, \'geojson\')"><b>GeoJSON</b><span>uMap, QGIS, ' + T('outils de cartographie', 'mapping tools') + '</span></a>'
-    + '</div>';
+    ;
   $('sum').hidden = false;
   var narrow = window.innerWidth <= 640, opt = { paddingTopLeft: narrow ? [20, 80] : [40, 80], paddingBottomRight: narrow ? [20, 240] : [Math.min(300, window.innerWidth * 0.3), 50] };
   var go = function () {
@@ -1276,11 +1334,236 @@ function showRoutes(sel, rapide) {
 }
 function clearRoute() { if (FX) FX.stop(); routeGroup.clearLayers(); routes = []; $('sum').hidden = true; $('sum').innerHTML = ''; $('edit').hidden = true; }
 function clearAll() {
-  runId++; clearRoute(); hl.clearLayers(); if (mode) setMode(mode); showCards(true);
+  arreterNav(true); runId++; clearRoute(); hl.clearLayers(); if (mode) setMode(mode); showCards(true);
   ['start', 'end'].forEach(function (k) { if (mk[k]) map.removeLayer(mk[k]); mk[k] = null; pts[k] = null; });
   pts.vias = []; dessinerVias();
   $('aS').value = ''; $('aE').value = ''; say('', DEF);
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
+}
+
+
+/* ---------- Guidage dans l'application ----------
+   « Démarrer » suit la position (GPS du téléphone) le long du trajet calculé : la consigne du prochain changement de
+   direction s'affiche en haut (et se dit à voix haute), le temps et la distance restants en bas. La carte suit la position
+   tant que l'utilisateur ne la déplace pas ni ne zoome ; ensuite elle reste où il l'a mise, jusqu'à ce qu'il appuie sur
+   « Recentrer ». Hors du trajet (plus de 25 m, deux fois de suite), le trajet est recalculé depuis la position.
+   Les changements de direction sont repérés aux carrefours (3 rues ou plus) où le trajet tourne de 35° ou plus. */
+var NAV = null, navGroup = L.layerGroup().addTo(map), SIMU = /simu/.test(location.hash);   // #simu : essai sans GPS
+var VOIX = (function () { try { return localStorage.getItem('oncyal_voix') !== '0'; } catch (e) { return true; } })();
+function cap(a, b) {   // cap de a vers b, en degrés (0 = nord, sens horaire)
+  var k = Math.cos(a[0] * Math.PI / 180), dx = (b[1] - a[1]) * k, dy = b[0] - a[0];
+  return (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360;
+}
+function prepNav(r) {
+  var st = r.st, P = [st[0].p0], D = [0], Tm = [0], N = [-1], LEG = [st[0].leg || 0];
+  st.forEach(function (x) { P.push(x.p1); D.push(D[D.length - 1] + L.latLng(x.p0).distanceTo(x.p1)); Tm.push(Tm[Tm.length - 1] + x.t); N.push(x.n); LEG.push(x.leg || 0); });
+  var Dt = D[D.length - 1], k0 = Math.cos(P[0][0] * Math.PI / 180);
+  var XY = P.map(function (p) { return [p[1] * k0 * 111320, p[0] * 110540]; });
+  function en(sv) {     // point du trajet à la distance sv
+    sv = cl(sv, 0, Dt); var lo = 0, hi = D.length - 1;
+    while (hi - lo > 1) { var mi = (lo + hi) >> 1; if (D[mi] <= sv) lo = mi; else hi = mi; }
+    var f = D[hi] > D[lo] ? (sv - D[lo]) / (D[hi] - D[lo]) : 0;
+    return [P[lo][0] + f * (P[hi][0] - P[lo][0]), P[lo][1] + f * (P[hi][1] - P[lo][1])];
+  }
+  var deg = new Uint8Array(G.N);
+  for (var e = 0; e < G.M; e++) { if (deg[G.eu[e]] < 9) deg[G.eu[e]]++; if (deg[G.ev[e]] < 9) deg[G.ev[e]]++; }
+  // Coins du trajet : tracé simplifié (Douglas-Peucker, 5 m), angle mesuré de part et d'autre du coin.
+  // Un coin n'est annoncé que s'il y a un carrefour (3 rues ou plus) à 15 m au plus : un simple virage de la rue n'en est pas un.
+  var gar = new Uint8Array(P.length), pile = [[0, P.length - 1]]; gar[0] = gar[P.length - 1] = 1;
+  while (pile.length) {
+    var ab = pile.pop(), a0 = ab[0], b0 = ab[1], dm = 25, im = -1, ax = XY[a0][0], ay = XY[a0][1], dx = XY[b0][0] - ax, dy = XY[b0][1] - ay, l2 = dx * dx + dy * dy;
+    for (var j = a0 + 1; j < b0; j++) {
+      var t = l2 ? cl(((XY[j][0] - ax) * dx + (XY[j][1] - ay) * dy) / l2, 0, 1) : 0, qx = XY[j][0] - ax - t * dx, qy = XY[j][1] - ay - t * dy;
+      if (qx * qx + qy * qy > dm) { dm = qx * qx + qy * qy; im = j; }
+    }
+    if (im > 0) { gar[im] = 1; pile.push([a0, im], [im, b0]); }
+  }
+  var C = []; for (var k = 0; k < P.length; k++) if (gar[k]) C.push(k);
+  var M = [], j0 = 0;
+  for (var c = 1; c < C.length - 1; c++) {
+    var k = C[c], sk = D[k]; if (sk < 8 || Dt - sk < 8) continue;
+    var w = cl(Math.min(sk - D[C[c - 1]], D[C[c + 1]] - sk), 6, 25);
+    var a = ((cap(P[k], en(sk + w)) - cap(en(sk - w), P[k]) + 540) % 360) - 180;
+    if (Math.abs(a) < 35) continue;
+    while (j0 < P.length && D[j0] < sk - 15) j0++;
+    var carrefour = false;
+    for (var j = j0; j < P.length && D[j] <= sk + 15; j++) if (N[j] >= 0 && deg[N[j]] >= 3) { carrefour = true; break; }
+    if (!carrefour) continue;
+    var der = M[M.length - 1];
+    if (der && sk - der.s < 8) { if (Math.abs(a) > Math.abs(der.a)) { der.s = sk; der.a = a; } continue; }
+    M.push({ s: sk, a: a });
+  }
+  M.push({ s: Dt, fin: true });
+  Object.assign(NAV, { P: P, D: D, Tm: Tm, LEG: LEG, XY: XY, k0: k0, Dt: Dt, M: M, en: en, i: 0, s: 0, dev: 0, hors: 0, annonce: {}, loin: false });
+  if (NAV.gris) NAV.gris.setLatLngs([]);
+}
+function projeter(ll) {
+  var x = ll.lng * NAV.k0 * 111320, y = ll.lat * 110540, XY = NAV.XY, best = Infinity, bi = 0, bt = 0;
+  function balayer(a, b) {
+    for (var i = a; i < b; i++) {
+      var ax = XY[i][0], ay = XY[i][1], dx = XY[i + 1][0] - ax, dy = XY[i + 1][1] - ay, l2 = dx * dx + dy * dy;
+      var t = l2 ? cl(((x - ax) * dx + (y - ay) * dy) / l2, 0, 1) : 0, qx = x - ax - t * dx, qy = y - ay - t * dy, d = qx * qx + qy * qy;
+      if (d < best) { best = d; bi = i; bt = t; }
+    }
+  }
+  balayer(Math.max(0, NAV.i - 10), Math.min(XY.length - 1, NAV.i + 400));   // d'abord autour de la dernière position
+  if (best > 3600) balayer(0, XY.length - 1);
+  return { i: bi, s: NAV.D[bi] + bt * (NAV.D[bi + 1] - NAV.D[bi]), dev: Math.sqrt(best) };
+}
+function distTxt(d) { return d >= 1000 ? fmt(d / 1000, 1) + ' km' : (d >= 100 ? Math.round(d / 10) * 10 : Math.max(5, Math.round(d / 5) * 5)) + ' m'; }
+function distVoix(d) { return d >= 1000 ? fmt(d / 1000, 1).replace(/[.,]0$/, '') + ' ' + T('kilomètres', 'kilometres') : (d >= 100 ? Math.round(d / 50) * 50 : Math.round(d / 10) * 10) + ' ' + T('mètres', 'metres'); }
+function consigne(m) {
+  if (m.fin) return T('Arrivée', 'Destination');
+  var a = Math.abs(m.a), g = m.a < 0;
+  if (a < 60) return g ? T('Légèrement à gauche', 'Bear left') : T('Légèrement à droite', 'Bear right');
+  if (a < 140) return g ? T('Tournez à gauche', 'Turn left') : T('Tournez à droite', 'Turn right');
+  return g ? T('Tournez franchement à gauche', 'Sharp left') : T('Tournez franchement à droite', 'Sharp right');
+}
+function fleche(m) {
+  if (m.fin) return '<svg viewBox="0 0 24 24"><path d="M12 22s-7-7.4-7-12a7 7 0 0 1 14 0c0 4.6-7 12-7 12zm0-9.2a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6z" fill-rule="evenodd"/></svg>';
+  var a = cl(m.a || 0, -150, 150) * Math.PI / 180, x = 12 + 7.5 * Math.sin(a), y = 11 - 7.5 * Math.cos(a), f = function (v) { return v.toFixed(1); };
+  var pt = function (o) { var b = a + Math.PI + o; return f(x + 4.2 * Math.sin(b)) + ' ' + f(y - 4.2 * Math.cos(b)); };
+  return '<svg viewBox="0 0 24 24"><path d="M12 22V11L' + f(x) + ' ' + f(y) + '"/><path d="M' + pt(-0.65) + 'L' + f(x) + ' ' + f(y) + 'L' + pt(0.65) + '"/></svg>';
+}
+function dire(t) {
+  if (!VOIX || !window.speechSynthesis || (NAV && NAV.muet)) return;
+  try { var u = new SpeechSynthesisUtterance(t); u.lang = LANG === 'en' ? 'en-GB' : 'fr-FR'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+}
+function basculerVoix() {
+  VOIX = !VOIX; try { localStorage.setItem('oncyal_voix', VOIX ? '1' : '0'); } catch (e) {}
+  if (!VOIX && window.speechSynthesis) speechSynthesis.cancel();
+  majBoutonVoix();
+}
+function majBoutonVoix() { var b = $('nvv'); b.innerHTML = '<svg><use href="#i-' + (VOIX ? 'hp' : 'hp0') + '"/></svg>'; b.setAttribute('aria-pressed', VOIX); }
+async function verrouEcran() { try { if (NAV && 'wakeLock' in navigator) NAV.verrou = await navigator.wakeLock.request('screen'); } catch (e) {} }
+document.addEventListener('visibilitychange', function () { if (NAV && !NAV.fini && document.visibilityState === 'visible') verrouEcran(); });
+function demarrerNav(sansGPS) {
+  var r = routes[0]; if (!r) return;
+  var simu = SIMU;
+  if (!sansGPS && !simu && !navigator.geolocation) return say('ko', T('La localisation n’est pas disponible sur cet appareil.', 'Location is not available on this device.'));
+  if (NAV) arreterNav(true);
+  NAV = { suivre: !sansGPS, auto: false, recalc: false, dernierRecalc: 0, pos: null, h: null, muet: !!sansGPS };
+  prepNav(r);
+  NAV.gris = L.polyline([], { color: '#8d99a3', weight: 7, opacity: 0.9, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(navGroup);
+  if (sansGPS) return;
+  map.closePopup(); document.body.classList.add('nav'); $('nav').hidden = false; $('nvc').hidden = true;
+  $('nvs').textContent = T('Arrêter', 'Stop'); $('nvs').className = 'nvs'; $('nvs').onclick = function () { arreterNav(); };
+  majBoutonVoix(); afficherNav();
+  dire(T('C’est parti.', 'Let’s go.'));          // une première annonce, faite au toucher : elle débloque la voix sur iPhone
+  verrouEcran();
+  NAV.auto = true; map.setView(NAV.P[0], 17, { animate: !REDUCED });
+  if (simu) NAV.simu = simuler(); else NAV.watch = navigator.geolocation.watchPosition(function (p) {
+    navPos(p.coords.latitude, p.coords.longitude, p.coords.accuracy, p.coords.heading, p.coords.speed);
+  }, function (er) {
+    if (!NAV) return;
+    if (er.code === 1) { arreterNav(); say('ko', T('Localisation refusée : autorisez-la dans votre navigateur pour être guidé.', 'Location denied: allow it in your browser to be guided.')); return; }
+    $('nvp').textContent = T('Signal GPS faible…', 'Weak GPS signal…');
+  }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 });
+}
+function arreterNav(silencieux) {
+  if (!NAV) return;
+  if (NAV.watch != null) navigator.geolocation.clearWatch(NAV.watch);
+  if (NAV.simu) clearInterval(NAV.simu);
+  try { if (NAV.verrou) NAV.verrou.release(); } catch (e) {}
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  navGroup.clearLayers(); NAV = null;
+  document.body.classList.remove('nav'); $('nav').hidden = true;
+}
+function majMarqueur(ll, acc) {
+  if (!NAV.mk) {
+    NAV.cercle = L.circle(ll, { radius: acc || 0, color: '#16a0e6', weight: 1, opacity: 0.3, fillColor: '#16a0e6', fillOpacity: 0.08, interactive: false }).addTo(navGroup);
+    NAV.mk = L.marker(ll, { interactive: false, keyboard: false, zIndexOffset: 1000, icon: L.divIcon({ className: '', iconSize: [44, 44], iconAnchor: [22, 22],
+      html: '<div class="posi"><svg viewBox="0 0 44 44"><path class="cone" d="M22 22L13 3.5A20 20 0 0 1 31 3.5Z" fill="#16a0e6" opacity="0"/><circle cx="22" cy="22" r="9" fill="#16a0e6" stroke="#fff" stroke-width="3.5"/></svg></div>' }) }).addTo(navGroup);
+  }
+  NAV.mk.setLatLng(ll); NAV.cercle.setLatLng(ll).setRadius(Math.min(acc || 0, 80));
+  var el = NAV.mk.getElement(); if (!el) return;
+  var d = el.querySelector('.posi'), c = el.querySelector('.cone');
+  if (NAV.h != null) { d.style.transform = 'rotate(' + Math.round(NAV.h) + 'deg)'; c.setAttribute('opacity', '0.28'); }
+}
+function navPos(lat, lng, acc, hd, v) {
+  if (!NAV || NAV.fini) return;
+  var ll = L.latLng(lat, lng), now = Date.now();
+  if (hd != null && !isNaN(hd) && (v == null || v > 0.8)) NAV.h = hd;
+  else if (NAV.pos && NAV.pos.distanceTo(ll) > 4) NAV.h = cap([NAV.pos.lat, NAV.pos.lng], [lat, lng]);
+  NAV.pos = ll; NAV.acc = acc; if (!NAV.muet) MYPOS = ll;
+  majMarqueur(ll, acc);
+  var pr = projeter(ll); NAV.i = pr.i; NAV.s = pr.s; NAV.dev = pr.dev;
+  if ((NAV.Dt - pr.s < 15 && pr.dev < 40) || ll.distanceTo(NAV.P[NAV.P.length - 1]) < 20) return arrivee();
+  var seuil = Math.max(25, Math.min(acc || 0, 50));
+  NAV.hors = pr.dev > seuil ? NAV.hors + 1 : 0;
+  NAV.loin = pr.dev > 3000;
+  if (NAV.hors >= 2 && !NAV.loin && !NAV.recalc && now - NAV.dernierRecalc > 8000) recalculer(ll);
+  if (NAV.gris) NAV.gris.setLatLngs(NAV.P.slice(0, pr.i + 1).concat([NAV.en(pr.s)]));
+  afficherNav(); annoncer(); suivre(ll);
+}
+function prochaine() { for (var k = 0; k < NAV.M.length; k++) if (NAV.M[k].s > NAV.s + 2) return k; return NAV.M.length - 1; }
+function afficherNav() {
+  if (!NAV || NAV.fini) return;
+  var k = prochaine(), m = NAV.M[k], d = m.s - NAV.s;
+  if (!NAV.pos) { $('nvi').className = 'nvi'; $('nvi').innerHTML = fleche({ a: 0 }); $('nvd').textContent = '…'; $('nvx').textContent = T('Recherche de votre position', 'Finding your location'); }
+  else if (NAV.loin) { $('nvi').className = 'nvi'; $('nvi').innerHTML = fleche({ a: 0 }); $('nvd').textContent = distTxt(NAV.dev); $('nvx').textContent = T('Rejoignez le trajet', 'Head to the route'); }
+  else { $('nvi').className = 'nvi' + (m.fin ? ' fin' : ''); $('nvi').innerHTML = fleche(m); $('nvd').textContent = distTxt(d); $('nvx').textContent = consigne(m); }
+  var suite = NAV.M[k + 1];
+  $('nvp').textContent = NAV.recalc ? T('Nouveau trajet…', 'New route…') : (suite && !m.fin && !NAV.loin && d < 300 && suite.s - m.s < 80 ? T('puis ', 'then ') + consigne(suite).toLowerCase() : '');
+  var reste = NAV.Dt - NAV.s, i = NAV.i, Tm = NAV.Tm, D = NAV.D;
+  var tr = Tm[Tm.length - 1] - (Tm[i] + (D[i + 1] > D[i] ? (NAV.s - D[i]) / (D[i + 1] - D[i]) : 0) * (Tm[i + 1] - Tm[i]));
+  var mn = Math.max(1, Math.round(tr / 60)), dur = mn >= 60 ? Math.floor(mn / 60) + ' h ' + String(mn % 60).padStart(2, '0') : mn + ' min';
+  $('nvr1').textContent = dur;
+  $('nvr2').textContent = distTxt(reste) + ' · ' + T('arrivée ', 'arrival ') + new Date(Date.now() + tr * 1000).toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' });
+}
+function annoncer() {
+  if (NAV.loin || NAV.recalc) return;
+  var k = prochaine(), m = NAV.M[k], d = m.s - NAV.s, cle = Math.round(m.s);
+  var loin = MODE === 'pied' ? 60 : 150, pres = MODE === 'pied' ? 15 : 30, c = consigne(m);
+  if (d <= pres && NAV.annonce[cle] !== 2) { NAV.annonce[cle] = 2; dire(m.fin ? T('Vous arrivez.', 'You are arriving.') : c + '.'); }
+  else if (d <= loin && d > pres + 15 && !NAV.annonce[cle]) {
+    NAV.annonce[cle] = 1;
+    dire(m.fin ? T('Arrivée dans ', 'Destination in ') + distVoix(d) + '.' : T('Dans ', 'In ') + distVoix(d) + ', ' + c.charAt(0).toLowerCase() + c.slice(1) + '.');
+  }
+}
+function suivre(ll, force) {
+  if (!NAV || (!NAV.suivre && !force)) return;
+  var z = force ? Math.max(map.getZoom(), 16) : map.getZoom();
+  var p = map.project(ll, z).subtract([0, map.getSize().y * 0.12]);      // un peu sous le centre : on voit davantage devant
+  NAV.auto = true;
+  if (force) map.setView(map.unproject(p, z), z, { animate: !REDUCED }); else map.panTo(map.unproject(p, z), { animate: !REDUCED, duration: 0.6 });
+}
+function pauseNav() { if (!NAV || !NAV.suivre) return; NAV.suivre = false; $('nvc').hidden = false; }
+function recentrer() { if (!NAV) return; NAV.suivre = true; $('nvc').hidden = true; if (NAV.pos) suivre(NAV.pos, true); }
+function vueEnsemble() {
+  if (!NAV) return; pauseNav();
+  var reste = NAV.P.slice(NAV.i); if (NAV.pos) reste.push([NAV.pos.lat, NAV.pos.lng]);
+  NAV.auto = true; map.fitBounds(L.latLngBounds(reste), { paddingTopLeft: [30, 120], paddingBottomRight: [70, 110], animate: !REDUCED });
+}
+map.on('moveend', function () { if (NAV) NAV.auto = false; });
+map.on('dragstart', function () { pauseNav(); });
+map.on('zoomstart', function () { if (NAV && !NAV.auto) pauseNav(); });
+async function recalculer(ll) {
+  NAV.recalc = true; afficherNav(); dire(T('Nouveau trajet.', 'New route.'));
+  var leg = NAV.LEG[Math.min(NAV.i + 1, NAV.LEG.length - 1)] || 0;
+  pts.vias = pts.vias.slice(leg); dessinerVias();                    // points de passage déjà franchis : oubliés
+  pts.start = ll; if (mk.start) mk.start.setLatLng(ll); $('aS').value = T('Ma position', 'My location');
+  EVCLE = cleTrajet();                                                 // les passages évités restent évités
+  MODIF = true; await computeRoute();
+  if (!NAV) return;
+  NAV.recalc = false; NAV.dernierRecalc = Date.now(); NAV.hors = 0;
+  if (routes.length) { prepNav(routes[0]); if (NAV.pos) navPos(NAV.pos.lat, NAV.pos.lng, NAV.acc, null, null); }
+  else afficherNav();
+}
+function arrivee() {
+  NAV.fini = true; dire(T('Vous êtes arrivé.', 'You have arrived.'));
+  if (NAV.watch != null) navigator.geolocation.clearWatch(NAV.watch); NAV.watch = null;
+  if (NAV.simu) clearInterval(NAV.simu); NAV.simu = null;
+  try { if (NAV.verrou) NAV.verrou.release(); } catch (e) {}
+  if (NAV.gris) NAV.gris.setLatLngs(NAV.P);
+  $('nvi').className = 'nvi fin'; $('nvi').innerHTML = fleche({ fin: true }); $('nvd').textContent = T('Arrivé', 'Arrived'); $('nvx').textContent = $('aE').value || ''; $('nvp').textContent = '';
+  $('nvr1').textContent = fmt(NAV.Dt / 1000, 1) + ' km'; $('nvr2').textContent = T('Bonne journée au calme', 'Enjoy the quiet');
+  $('nvs').textContent = T('Terminer', 'Done'); $('nvs').className = 'nvs fin';
+}
+/* Essai sans GPS (adresse terminée par #simu) : une position avance le long du trajet, 4 fois plus vite que la réalité. */
+function simuler() {
+  var P0 = NAV.P.slice(), en0 = NAV.en, Dt0 = NAV.Dt, sv = 0, v = (MODE === 'pied' ? 1.4 : 4.6) * 4;
+  return setInterval(function () { if (!NAV) return; sv = Math.min(sv + v, Dt0); var p = en0(sv); navPos(p[0], p[1], 6, null, null); }, 1000);
 }
 
 /* ---------- Départ et arrivée : carte, adresse ou position ---------- */
@@ -1455,6 +1738,7 @@ function appliquerLangue() {
 function changerLangue() { try { localStorage.setItem('oncyal_lang', LANG === 'en' ? 'fr' : 'en'); } catch (e) {} majURL(); location.reload(); }
 appliquerLangue();
 try { if (localStorage.getItem('oncyal_mode') === 'pied' && !/[?&]m=/.test(location.search) && !/[?&]de=/.test(location.search)) choisirMode('pied', true); } catch (e) {}
+majFond();
 lireURL();
 if (location.hash === '#tests') ready.then(function () { setTimeout(lancerTests, 500); });
 

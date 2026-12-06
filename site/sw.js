@@ -2,9 +2,9 @@
    - la page, les icônes et la bibliothèque de carte sont gardées dès la première visite ;
    - les zones de données (tuiles/*.bin) sont gardées au fur et à mesure qu'elles sont consultées ;
    - la page est d'abord demandée au réseau (pour les mises à jour), puis lue en cache si le réseau manque ;
-   - le fond de carte OpenStreetMap et les services de recherche ne sont pas mis en cache (politique d'usage d'OSM).
+   - les fonds de carte (CyclOSM, Plan IGN) et les services de recherche ne sont pas mis en cache (politiques d'usage).
    VERSION change à chaque régénération des données (mise_a_jour_06.py) : l'ancien cache est alors supprimé. */
-var VERSION = 'oncyal-2026-11-28d';
+var VERSION = 'oncyal-2026-12-06a';
 var LEAFLET = ['https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
   'https://cdn.jsdelivr.net/npm/opening_hours@3.15.0/build/opening_hours.min.js'];
 var COQUILLE = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
