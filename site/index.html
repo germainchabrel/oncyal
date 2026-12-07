@@ -116,10 +116,10 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
 .dl .fmt{display:flex;gap:8px}
 .dl .fmt a{flex:1;text-align:center;text-decoration:none;padding:7px 0;border-radius:8px;font-weight:600;font-size:13px;border:1px solid var(--line2);color:var(--ink)}
 .dl .fmt a:hover{border-color:var(--sage);color:var(--sage)}
-#md{position:fixed;z-index:1100;right:12px;bottom:22px;box-sizing:border-box;width:418px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 44px);overflow-y:auto;padding:0 18px 8px;animation:rise .3s ease-out both}
-#md .mdh{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:var(--bg);margin:0 -18px;padding:12px 18px 10px;border-bottom:1px solid var(--line);z-index:1}
-#md .mdh h2{margin:0;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-#md .x{background:none;border:0;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:0 4px}
+#md,#pp{position:fixed;z-index:1100;right:12px;bottom:22px;box-sizing:border-box;width:418px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 44px);overflow-y:auto;padding:0 18px 8px;animation:rise .3s ease-out both}
+#md .mdh,#pp .mdh{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:var(--bg);margin:0 -18px;padding:12px 18px 10px;border-bottom:1px solid var(--line);z-index:1}
+#md .mdh h2,#pp .mdh h2{margin:0;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+#md .x,#pp .x{background:none;border:0;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:0 4px}
 #md details{border-bottom:1px solid var(--line)}
 #md summary{list-style:none;cursor:pointer;padding:11px 0;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
 #md summary::-webkit-details-marker{display:none}
@@ -194,6 +194,33 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
 #fav .oub{color:var(--mute);font-size:11px}
 #fav hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 #fav p{margin:6px 10px 8px;font-size:12px;color:var(--mute)}
+#fav{overflow-y:auto}
+#fav .fl{display:flex;align-items:center}
+#fav .fl>button:first-child{flex:1;min-width:0}
+#fav .fl .fx{flex:none;width:32px;padding:8px 0;text-align:center;color:var(--mute);font-size:15px}
+#fav .fh{margin:6px 10px 2px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#fav .ch{display:flex;flex-wrap:wrap;gap:6px;padding:2px 10px 6px}
+#fav .ch button{display:inline-block;width:auto;border:1px solid var(--line2);border-radius:999px;padding:5px 11px;font-size:12px}
+#fav .ff{padding:2px 6px 4px}
+#fav .ff input{margin-bottom:6px}
+#fav .ff .sug{position:static;margin:0 0 6px;max-height:210px}
+#fav p.ok{color:#0f7a4f}
+.enrt{display:flex;gap:8px;margin-top:10px}
+.enrt input{flex:1;min-width:0}
+.enrt button{flex:none;padding:7px 14px;border-radius:8px;border:1px solid var(--sage);background:var(--sage);color:#fff;font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+#sum .app button.ico.on svg{fill:currentColor}
+.pb{display:flex;align-items:center;gap:3px;height:24px;margin-left:2px;background:none;border:1px solid var(--line2);border-radius:6px;color:var(--mute);font:inherit;font-size:11px;font-weight:600;padding:0 6px;cursor:pointer}
+.pb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pb:hover,.pb:focus-visible{color:var(--sage);border-color:var(--sage)}
+.pb span:empty{display:none}
+#pp table{width:100%;border-collapse:collapse;margin:10px 0 4px}
+#pp th,#pp td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-size:12px}
+#pp th:first-child,#pp td:first-child{text-align:left}
+#pp th{font-weight:600;color:var(--mute)}
+#pp td.v{color:var(--ink);font-weight:600}
+#pp td.g{font-size:18px;color:var(--ink);font-weight:600}
+#pp h3{margin:12px 0 2px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+#pp .raz{background:none;border:0;padding:10px 0 4px;color:var(--mute);font-size:11px;text-decoration:underline;cursor:pointer}
 .tests{position:fixed;z-index:2000;left:12px;right:12px;top:12px;max-width:760px;margin:auto;padding:12px 14px;font-size:12px}
 .tests table{width:100%;margin-top:6px;border-collapse:collapse}
 .tests td{padding:3px 6px;border-top:1px solid var(--line);vertical-align:top}
@@ -246,13 +273,14 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
     <symbol id="i-vue" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
     <symbol id="i-hp" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
     <symbol id="i-hp0" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-coupe" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5.5H5.2a3 3 0 0 0 3.2 4.3M16 5.5h2.8a3 3 0 0 1-3.2 4.3M12 13v4.5M8.5 20.5h7M9.8 17.5h4.4"/></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v14M7 18l-3-3M7 18l3-3M17 20V6M17 6l-3 3M17 6l3 3"/></symbol>
   </defs>
 </svg>
 <div id="map"></div>
 
 <div id="col">
-  <div class="brand card"><h1 class="wm">oncyal</h1><div class="mode" role="group" aria-label="Mode de déplacement" data-en-t="Travel mode"><button class="mb on" id="m-velo" type="button" onclick="choisirMode('velo')" aria-pressed="true" title="À vélo" aria-label="À vélo" data-en-t="By bike"><svg><use href="#i-bike"/></svg></button><button class="mb" id="m-pied" type="button" onclick="choisirMode('pied')" aria-pressed="false" title="À pied" aria-label="À pied" data-en-t="On foot"><svg><use href="#i-walk"/></svg></button></div><button class="lg" id="lg" type="button" onclick="changerLangue()">EN</button><svg class="wave" viewBox="0 0 186 36" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">
+  <div class="brand card"><h1 class="wm">oncyal</h1><div class="mode" role="group" aria-label="Mode de déplacement" data-en-t="Travel mode"><button class="mb on" id="m-velo" type="button" onclick="choisirMode('velo')" aria-pressed="true" title="À vélo" aria-label="À vélo" data-en-t="By bike"><svg><use href="#i-bike"/></svg></button><button class="mb" id="m-pied" type="button" onclick="choisirMode('pied')" aria-pressed="false" title="À pied" aria-label="À pied" data-en-t="On foot"><svg><use href="#i-walk"/></svg></button></div><button class="pb" id="ptsB" type="button" onclick="ouvrirPoints(true)" title="Mes points" aria-label="Mes points" data-en-t="My points" aria-expanded="false" aria-controls="pp"><svg><use href="#i-coupe"/></svg><span id="ptsN"></span></button><button class="lg" id="lg" type="button" onclick="changerLangue()">EN</button><svg class="wave" viewBox="0 0 186 36" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">
 <defs><linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="186" y2="0"><stop offset="0" stop-color="#16a0e6" stop-opacity="0"/><stop offset=".3" stop-color="#16a0e6" stop-opacity=".55"/><stop offset="1" stop-color="#16a0e6" stop-opacity="1"/></linearGradient></defs>
 <path d="M0.0 18.0 L1.5 22.2 L3.0 25.6 L4.5 27.7 L6.0 28.4 L7.5 27.7 L9.0 25.9 L10.5 23.2 L12.0 20.1 L13.5 17.0 L15.0 14.3 L16.5 12.2 L18.0 11.1 L19.5 11.0 L21.0 11.7 L22.5 13.2 L24.0 15.1 L25.5 17.3 L27.0 19.4 L28.5 21.1 L30.0 22.3 L31.5 22.8 L33.0 22.7 L34.5 22.0 L36.0 20.9 L37.5 19.5 L39.0 18.0 L40.5 16.7 L42.0 15.6 L43.5 14.9 L45.0 14.7 L46.5 14.9 L48.0 15.5 L49.5 16.3 L51.0 17.3 L52.5 18.3 L54.0 19.2 L55.5 19.8 L57.0 20.2 L58.5 20.2 L60.0 20.0 L61.5 19.5 L63.0 18.9 L64.5 18.2 L66.0 17.6 L67.5 17.0 L69.0 16.6 L70.5 16.5 L72.0 16.5 L73.5 16.7 L75.0 17.1 L76.5 17.5 L78.0 18.0 L79.5 18.4 L81.0 18.8 L82.5 19.0 L84.0 19.0 L85.5 19.0 L87.0 18.8 L88.5 18.5 L90.0 18.2 L91.5 17.9 L93.0 17.6 L94.5 17.4 L96.0 17.3 L97.5 17.3 L99.0 17.4 L100.5 17.5 L102.0 17.7 L103.5 17.9 L105.0 18.1 L106.5 18.3 L108.0 18.4 L109.5 18.5 L111.0 18.5 L112.5 18.4 L114.0 18.3 L115.5 18.1 L117.0 18.0 L118.5 17.9 L120.0 17.8 L121.5 17.7 L123.0 17.7 L124.5 17.7 L126.0 17.7 L127.5 17.8 L129.0 17.9 L130.5 18.0 L132.0 18.1 L133.5 18.2 L135.0 18.2 L136.5 18.2 L138.0 18.2 L139.5 18.2 L141.0 18.1 L142.5 18.0 L144.0 18.0 L145.5 17.9 L147.0 17.9 L148.5 17.8 L150.0 17.8 L151.5 17.9 L153.0 17.9 L154.5 18.0 L156.0 18.0 L157.5 18.0 L159.0 18.1" fill="none" stroke="url(#wg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M159 18.2 L183 18.2" fill="none" stroke="#16a0e6" stroke-width="1.6" stroke-linecap="round"/><g aria-label="martin-pêcheur" transform="translate(158.5 6.2)"><path d="M3 15.2 L6.6 10.4 L8.8 11.9 Z" fill="#0b7fc0"/><path d="M6 11.6 C6 6.5 9 2.5 13 2.5 C16 2.5 18 4.6 18 7.2 C18 10 15.8 12.2 12.5 12.2 L7 12.2 C6.4 12.2 6 12 6 11.6 Z" fill="#16a0e6"/><path d="M9.5 12.2 L12.5 12.2 C15.8 12.2 18 10 18 7.2 C17 9.7 13.6 11.6 9.5 12.2 Z" fill="#f28a2e"/><path d="M17.4 5.9 L24.4 7.3 L17.6 8.6 Z" fill="#15222d"/><circle cx="15" cy="5.9" r=".8" fill="#fff"/></g></svg></div>
@@ -303,6 +331,11 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
     <button class="nvs" id="nvs" type="button" onclick="arreterNav()" data-en="Stop">Arrêter</button></div>
 </div>
 
+<div id="pp" class="card md" role="dialog" aria-label="Mes points" data-en-t="My points" hidden>
+  <div class="mdh"><h2 data-en="My points">Mes points</h2><button class="x" type="button" onclick="ouvrirPoints(false)" aria-label="Fermer" data-en-t="Close">×</button></div>
+  <div id="ppc"></div>
+</div>
+
 <div id="md" class="card md" role="dialog" aria-label="Métadonnées" data-en-t="Metadata" hidden>
   <div class="mdh"><h2 data-en="Metadata">Métadonnées</h2><button class="x" type="button" onclick="openMd(false)" aria-label="Fermer" data-en-t="Close">×</button></div>
 
@@ -313,12 +346,14 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
     <ul>
       <li>Couleurs du trajet : vert, calme ; jaune, moyen ; rouge, bruyant (68 dB et plus, 62 dB la nuit) ou parmi les rues les plus polluées du secteur.</li>
       <li>Entre 22 h et 6 h, le bruit pris en compte est le bruit de nuit.</li>
-      <li>À vélo : de 15 à 19 km/h environ sur la chaussée et les pistes, moins sur les chemins. Les pistes cyclables séparées de la circulation et les rues à 30 km/h sont préférées, les grands axes évités ; chaque feu, chaque traversée de grand axe et chaque accident de vélo recensé de 2020 à 2024 rend le passage plus coûteux. Les chemins piétons sont permis ; là où le vélo y est interdit, la durée est comptée au pas. Sens uniques et double-sens cyclables respectés.</li>
+      <li>À vélo : de 15 à 19 km/h environ sur la chaussée et les pistes, moins sur les chemins. Les pistes cyclables séparées de la circulation et les rues à 30 km/h sont préférées, mais une piste le long d’un axe bruyant ou pollué reste pénalisée, et les rues rouges sont évitées plus fortement qu’à pied ; les grands axes sont évités ; chaque feu, chaque traversée de grand axe et chaque accident de vélo recensé de 2020 à 2024 rend le passage plus coûteux. Les chemins piétons sont permis ; là où le vélo y est interdit, la durée est comptée au pas. Sens uniques et double-sens cyclables respectés.</li>
       <li>À pied : 5 km/h environ. Les pistes cyclables ne sont jamais empruntées. Rues piétonnes, trottoirs, chemins et rues à 30 km/h sont préférés, les grands axes évités ; chaque feu et chaque traversée de grand axe rend le passage plus coûteux. Les sens uniques ne comptent pas, les accidents de vélo non plus.</li>
       <li>Voies privées exclues dans les deux modes.</li>
       <li>Lieux clos (stades, campus, hôpitaux, cimetières, parcs la nuit) : empruntés seulement s’il n’existe aucun autre chemin, et signalés sur la carte. Les horaires d’ouverture connus sont respectés.</li>
       <li>Points utiles : fontaines, stations de réparation et magasins de cycles à moins de 40 m du trajet ; arceaux vélo à moins de 150 m de l’arrivée. À pied, seulement les fontaines.</li>
       <li>Guidage : « Démarrer » suit votre position et annonce chaque changement de direction, à l’écran et à voix haute (bouton haut-parleur). La carte vous suit tant que vous ne la déplacez pas ; le bouton de position la recentre. Si vous quittez le trajet, il est recalculé depuis votre position. L’écran reste allumé pendant le guidage. Votre position n’est envoyée nulle part.</li>
+      <li>Favoris (étoile à côté du départ et de l’arrivée) : Maison, Travail et d’autres lieux s’enregistrent directement, avec une adresse ou votre position, sans calculer de trajet. Un trajet s’enregistre avec l’étoile de son résumé, avec ses points de passage et ses passages évités. Tout reste sur cet appareil.</li>
+      <li>Points (coupe en haut) : gagnés à l’arrivée d’un trajet guidé. Le trajet suivi est comparé au plus rapide entre le même départ et la même arrivée : 10 points par kilomètre et par décibel de bruit moyen évité, plus 10 par kilomètre et par µg/m³ de NO₂ évité. Bilan du jour, de la semaine et total, sur cet appareil uniquement, sans compte.</li>
       <li>Le fond de carte change avec le mode : carte vélo CyclOSM (pistes et bandes cyclables) à vélo, Plan IGN (monuments et lieux à visiter) à pied.</li>
     </ul>
   </details>
@@ -365,12 +400,14 @@ html[lang=en] .md .fr,html[lang=fr] .md .en{display:none}
     <ul>
       <li>Route colours: green, quiet; yellow, medium; red, noisy (68 dB and above, 62 dB at night) or among the most polluted streets nearby.</li>
       <li>Between 10 pm and 6 am, the noise used is night noise.</li>
-      <li>By bike: about 15 to 19 km/h on roads and cycle tracks, less on paths. Cycle tracks separated from traffic and 30 km/h streets are preferred, major roads avoided; each traffic light, each major road crossing and each bike accident recorded from 2020 to 2024 makes a section costlier. Footpaths are allowed; where cycling is forbidden on them, time is counted at walking pace. One-way streets and contraflow cycling respected.</li>
+      <li>By bike: about 15 to 19 km/h on roads and cycle tracks, less on paths. Cycle tracks separated from traffic and 30 km/h streets are preferred, but a track along a noisy or polluted road is still penalised, and red streets are avoided more strongly than on foot; major roads are avoided; each traffic light, each major road crossing and each bike accident recorded from 2020 to 2024 makes a section costlier. Footpaths are allowed; where cycling is forbidden on them, time is counted at walking pace. One-way streets and contraflow cycling respected.</li>
       <li>On foot: about 5 km/h. Cycle tracks are never used. Pedestrian streets, pavements, paths and 30 km/h streets are preferred, major roads avoided; each traffic light and each major road crossing makes a section costlier. One-way streets do not apply, nor do bike accidents.</li>
       <li>Private roads excluded in both modes.</li>
       <li>Enclosed places (sports grounds, campuses, hospitals, cemeteries, parks at night): only used when there is no other way, and flagged on the map. Known opening hours are respected.</li>
       <li>Useful points: drinking water, repair stations and bike shops within 40 m of the route; bike parking within 150 m of the destination. On foot, drinking water only.</li>
       <li>Guidance: “Start” follows your location and announces each change of direction, on screen and aloud (speaker button). The map follows you until you move it; the location button recentres it. If you leave the route, it is recalculated from where you are. The screen stays on during guidance. Your location is not sent anywhere.</li>
+      <li>Favourites (star next to the start and destination): Home, Work and other places are saved directly, from an address or your location, without calculating a route. A route is saved with the star in its summary, with its waypoints and avoided sections. Everything stays on this device.</li>
+      <li>Points (cup at the top): earned on arrival of a guided trip. The route followed is compared with the fastest one between the same start and destination: 10 points per kilometre and per decibel of average noise avoided, plus 10 per kilometre and per µg/m³ of NO₂ avoided. Daily, weekly and total summary, on this device only, no account.</li>
       <li>The base map changes with the mode: CyclOSM cycling map (cycle tracks and lanes) by bike, Plan IGN (monuments and places to visit) on foot.</li>
     </ul>
   </details>
@@ -559,10 +596,10 @@ function majPen(g, nuit) {
   g.nuit = nuit;
 }
 /* Trajet passant par les points de passage, dans l'ordre : une recherche par tronçon ; chaque pas garde le rang de son tronçon. */
-function chemin(A, S) {
+function chemin(A, S, pe) {
   var out = [];
   for (var i = 0; i + 1 < S.length; i++) {
-    var p = astar(A, S[i], S[i + 1]); if (!p) return null;
+    var p = astar(A, S[i], S[i + 1], pe); if (!p) return null;
     for (var k = 0; k < p.length; k++) p[k].leg = i;
     out = out.concat(p);
   }
@@ -680,6 +717,29 @@ function contraste(v, len, M) {
   for (i = 0; i < M; i++) r[i] = cl((v[i] - lo) / (hi - lo), 0, 1);
   return r;
 }
+/* Pénalités du vélo (décembre 2026) : la priorité vélo (piste, rue à 30...) ne réduit plus que la durée, plus le bruit ni
+   la pollution (une piste le long d'un grand axe bruyant reste chère), et une rue rouge (franchement bruyante ou polluée)
+   coûte ROUGE_V de plus. Mesuré sur 16 trajets de 9 villes : part de rouge 20 % -> 15 %, détour moyen 9 % sur le plus rapide. */
+var ROUGE_V = 60;
+function bandeRue(e) {
+  var db = NUIT ? G.dbN[e] : G.db[e], rn = NUIT ? G.rnN[e] : G.rn[e], ra = G.ra[e], a = G.a[e];
+  return tropBruit(rn, db) || tropAir(ra, a) ? 2 : (db >= (NUIT ? 52 : 62) || Math.max(rn, ra) >= 0.5) ? 1 : 0;
+}
+function penVelo(A) {
+  var p = new Float32Array(G.M);
+  for (var e = 0; e < G.M; e++) {
+    var pn = G.pen[e]; if (pn === Infinity) { p[e] = Infinity; continue; }
+    var pr = A.tt[e] ? A.cf[e] / A.tt[e] : 1, z = pn >= 1000 ? 1000 : 1;
+    p[e] = (pr + pn / z - 1 + (bandeRue(e) === 2 ? ROUGE_V : 0)) * z / pr;
+  }
+  return p;
+}
+/* Trajet le plus rapide (sert de référence aux points) : durée seule, 20 s par feu, ni bruit, ni pollution, ni accidents. */
+function trajetRapide(A, sa, ta) {
+  var p = new Float32Array(G.M);
+  for (var e = 0; e < G.M; e++) { var pn = G.pen[e], pr = A.tt[e] ? A.cf[e] / A.tt[e] : 1; p[e] = pn === Infinity ? Infinity : (pn >= 1000 ? 1000 : 1) / pr; }
+  return astar(A, sa, ta, p, null, null, 0, { feu: 20, trav: 0, acc: 0 });
+}
 /* Priorités vélo (multiplient le coût d'une rue) : une piste séparée de la circulation éloigne aussi du bruit et des gaz,
    une bande peinte beaucoup moins ; une rue à 30 km/h est plus calme et plus sûre. */
 function bikePrio(h, a) {
@@ -785,8 +845,9 @@ Heap.prototype.pop = function () {
   K_[i] = d; V[i] = x; return top;
 };
 /* A* entre deux points accrochés (nœuds virtuels S = N, T = N + 1). Coût = temps × priorité vélo × pénalité de la rue. */
-function astar(A, sa, ta, pe, ban, np, maxC) {
+function astar(A, sa, ta, pe, ban, np, maxC, opt) {
   pe = pe || G.pen; var sig = G.sig, nmaj = G.nmaj, emaj = G.emaj, accv = G.accv, pacc = MODE === 'pied' ? 0 : P_ACC;   // accidents de vélo : sans objet à pied
+  var pfeu = P_FEU, ptrav = P_TRAV; if (opt) { pfeu = opt.feu; ptrav = opt.trav; pacc = opt.acc; }
   var GN = G.N, S = GN, T = GN + 1, NN = GN + 2, D = new Float64Array(NN).fill(Infinity), PN = new Int32Array(NN).fill(-1), PA = new Int32Array(NN), H = new Heap(), X = G.xy;
   var EX = [], XA = {};
   function ex(from, to, e, a, b) { (XA[from] = XA[from] || []).push(EX.length); EX.push({ to: to, e: e, a: a, b: b }); }
@@ -804,7 +865,7 @@ function astar(A, sa, ta, pe, ban, np, maxC) {
   D[S] = 0; H.push(h(S), S);
   while (H.n) {
     var u = H.pop(), du = D[u]; if (u === T) break; if (H.top > du + h(u) + 1e-6) continue; if (maxC && H.top > maxC) break;
-    if (u < GN) for (var j = off[u]; j < off[u + 1]; j++) { var e = aed[j], v = head[j]; relax(v, du + cf[e] * pe[e] + (sig[v] ? P_FEU : 0) + (nmaj[v] && !emaj[e] ? P_TRAV : 0) + accv[e] * pacc, j, u); }
+    if (u < GN) for (var j = off[u]; j < off[u + 1]; j++) { var e = aed[j], v = head[j]; relax(v, du + cf[e] * pe[e] + (sig[v] ? pfeu : 0) + (nmaj[v] && !emaj[e] ? ptrav : 0) + accv[e] * pacc, j, u); }
     var xl = XA[u];
     if (xl) for (var q = 0; q < xl.length; q++) { var z = EX[xl[q]], e2 = z.e; relax(z.to, du + cf[e2] * Math.abs(z.b - z.a) * pe[e2], -2 - xl[q], u); }
   }
@@ -869,7 +930,7 @@ async function computeRoute() {
     var A = adjFor(MODE === 'pied' ? 'foot' : 'bike', true), S = P.map(function (p) { return snapEdge(p, A); }), n = S.length - 1;
     if (!S[0] || !S[n] || S[0].d > 500 || S[n].d > 500) throw new Error(T('le départ ou l’arrivée est trop loin d’une rue ou d’un chemin accessible (les voies privées sont exclues).', 'the start or destination is too far from an accessible street or path (private roads are excluded).'));
     for (i = 1; i < n; i++) if (!S[i] || S[i].d > 500) throw new Error(T('un point de passage est trop loin d’une rue ou d’un chemin accessible.', 'a waypoint is too far from an accessible street or path.'));
-    var st = chemin(A, S);
+    var st = chemin(A, S, MODE === 'pied' ? G.pen : penVelo(A));
     if (!st || !st.length) throw new Error(T('aucun chemin continu et accessible entre ces points.', 'no continuous accessible route between these points.'));
     routes = [{ m: metrics(st), st: st }];
     // départ ou arrivée dans un lieu fermé à cette heure : le dire, le trajet s'arrête à la rue ouverte la plus proche
@@ -1046,6 +1107,24 @@ async function lancerTests() {
     var rf = await trajet([45.7578, 4.8320], [45.7772, 4.8520]);
     cas('Lyon, arrivée dans le parc de la Tête d’Or : trajet trouvé, que le parc soit ouvert ou fermé', !!rf, rf ? (rf.m.len / 1000).toFixed(1) + ' km' + ($('rs').textContent ? ' · ' + $('rs').textContent : ' · parc ouvert') : 'pas de trajet : ' + $('rs').textContent);
   }
+  // placer un point par la recherche arrête le mode « toucher la carte » (sinon un appui suivant déplaçait la destination)
+  clearAll(); setMode('end'); setPoint('end', L.latLng(43.7190, 7.2760), 'essai', false);
+  cas('Point placé par la recherche : le mode « toucher la carte » s’arrête', mode === null, mode === null ? 'arrêté' : 'encore actif : ' + mode);
+  // vélo : une piste le long d'un axe très bruyant n'est plus préférée (Promenade des Anglais)
+  var rpr = await trajet([43.6960, 7.2850], [43.6900, 7.2450]), rouge = 0;
+  if (rpr) rpr.m.runs.forEach(function (x) { if (x.b === 2) rouge += x.len; });
+  cas('Vélo : Nice port → Magnan, moins de 70 % en rouge', rpr && rouge / rpr.m.len < 0.7, rpr ? Math.round(rouge / rpr.m.len * 100) + ' % en rouge (92 % avant décembre 2026)' : 'pas de trajet');
+  // points : le trajet calme évite du bruit par rapport au plus rapide
+  var gp = rpr ? gainTrajet() : null;
+  cas('Points : bruit évité par rapport au plus rapide', gp && gp.ddb > 0 && gp.p > 0, gp ? '−' + gp.ddb + ' dB, −' + gp.dno2 + ' µg/m³, ' + gp.p + ' points' : 'pas de calcul');
+  // trajet enregistré puis rouvert à l'identique (points de passage et passage évité compris)
+  var rv = await trajet([43.6950, 7.2650], [43.7190, 7.2760], [43.7050, 7.2700]);
+  if (rv) {
+    eviterIci(L.latLng(rv.st[Math.floor(rv.st.length * 0.7)].p1)); for (var w = 0; w < 300 && !routes.length; w++) await sleep(50);
+    var t1 = trajetCourant('essai'), l1 = routes[0].m.len; await chargerTrajet(t1);
+    cas('Trajet enregistré rouvert à l’identique', routes.length && Math.abs(routes[0].m.len - l1) < 1 && pts.vias.length === 1 && EVITE.size === t1.ev.length && t1.ev.length > 0,
+      routes.length ? (routes[0].m.len / 1000).toFixed(2) + ' km contre ' + (l1 / 1000).toFixed(2) + ', ' + EVITE.size + ' passage(s) évité(s)' : 'pas de trajet');
+  }
   // guidage : consignes repérées, position suivie le long du trajet, arrivée détectée (sans GPS)
   var rg = await trajet([43.6950, 7.2650], [43.7190, 7.2760]);
   if (rg) {
@@ -1142,6 +1221,7 @@ function fuse(r, runs, cas, fin) {
 function showCards(on) { $('cards').classList.toggle('gone', !on); $('edit').hidden = on || !routes.length; }
 /* Panneau Métadonnées et sources, en bas à droite. */
 function openMd(on) {
+  if (on && $('pp') && !$('pp').hidden) ouvrirPoints(false);
   $('md').hidden = !on; $('mdOpen').setAttribute('aria-expanded', on); $('br').style.visibility = on ? 'hidden' : '';
   (on ? $('md').querySelector('.x') : $('mdOpen')).focus();
 }
@@ -1302,12 +1382,14 @@ function showRoutes(sel, rapide) {
     + '<div id="poij" class="poij" hidden></div>'
     + '<div class="app"><button class="go" type="button" onclick="demarrerNav()"><svg><use href="#i-go"/></svg>' + T('Démarrer', 'Start') + '</button>'
     + '<button class="sec" id="dlb" type="button" onclick="voletDl()" aria-expanded="false" aria-controls="dl">' + T('Télécharger', 'Download') + '</button>'
+    + '<button class="ico' + (dejaEnr() ? ' on' : '') + '" id="enrB" type="button" onclick="voletEnr()" aria-expanded="false" aria-controls="enrT" title="' + T('Enregistrer ce trajet', 'Save this route') + '" aria-label="' + T('Enregistrer ce trajet', 'Save this route') + '"><svg><use href="#i-star"/></svg></button>'
     + '<button class="ico" type="button" onclick="partager()" title="' + T('Partager', 'Share') + '" aria-label="' + T('Partager', 'Share') + '"><svg><use href="#i-share"/></svg></button></div>'
     + '<div id="dl" class="dl" hidden><div class="fmt">'
     + '<a href="' + u.gpx + '" download="oncyal-trajet.gpx" onclick="return envoyerTrace(event, \'gpx\')">GPX</a>'
     + '<a href="' + u.kml + '" download="oncyal-trajet.kml" onclick="return envoyerTrace(event, \'kml\')">KML</a>'
     + '<a href="' + u.geojson + '" download="oncyal-trajet.geojson" onclick="return envoyerTrace(event, \'geojson\')">GeoJSON</a>'
     + '</div></div>'
+    + '<div id="enrT" class="enrt" hidden><input type="text" id="enrN" maxlength="40" aria-label="' + T('Nom du trajet', 'Route name') + '" onkeydown="if(event.key===\'Enter\')enregistrerTrajet()"><button type="button" onclick="enregistrerTrajet()">' + T('Enregistrer', 'Save') + '</button></div>'
     + '<div class="sig">' + T('Tirez le trajet pour le faire passer ailleurs. Touchez-le pour éviter un passage.', 'Drag the route to send it another way. Tap it to avoid a section.')
     + (EVITE.size ? ' <a href="#" onclick="oublierEvites();return false">' + T('Annuler les passages évités', 'Undo avoided sections') + '</a>' : '') + '</div>'
     ;
@@ -1448,6 +1530,7 @@ function demarrerNav(sansGPS) {
   if (sansGPS) return;
   map.closePopup(); document.body.classList.add('nav'); $('nav').hidden = false; $('nvc').hidden = true;
   $('nvs').textContent = T('Arrêter', 'Stop'); $('nvs').className = 'nvs'; $('nvs').onclick = function () { arreterNav(); };
+  NAV.gain = gainTrajet();
   majBoutonVoix(); afficherNav();
   dire(T('C’est parti.', 'Let’s go.'));          // une première annonce, faite au toucher : elle débloque la voix sur iPhone
   verrouEcran();
@@ -1558,8 +1641,63 @@ function arrivee() {
   if (NAV.gris) NAV.gris.setLatLngs(NAV.P);
   $('nvi').className = 'nvi fin'; $('nvi').innerHTML = fleche({ fin: true }); $('nvd').textContent = T('Arrivé', 'Arrived'); $('nvx').textContent = $('aE').value || ''; $('nvp').textContent = '';
   $('nvr1').textContent = fmt(NAV.Dt / 1000, 1) + ' km'; $('nvr2').textContent = T('Bonne journée au calme', 'Enjoy the quiet');
+  var g = NAV.gain;
+  if (g && !NAV.muet && !SIMU) ajouterPoints(g);
+  if (g && g.p > 0) { $('nvr1').textContent = '+' + g.p + ' points'; $('nvr2').textContent = fmt(NAV.Dt / 1000, 1) + ' km · −' + fmt(g.ddb, 1) + ' dB · −' + fmt(g.dno2, 1) + ' µg/m³' + (SIMU ? T(' · essai, non comptés', ' · test, not counted') : ''); }
   $('nvs').textContent = T('Terminer', 'Done'); $('nvs').className = 'nvs fin';
 }
+/* ---------- Points : bruit et pollution évités ----------
+   À l'arrivée d'un trajet guidé, le trajet suivi est comparé au trajet le plus rapide entre le même départ et la même
+   arrivée (durée seule). Points = 10 par kilomètre et par dB de bruit moyen évité + 10 par kilomètre et par µg/m³ de NO₂
+   évité. Gardés sur cet appareil uniquement (pas de compte). */
+function gainTrajet() {
+  var r = routes[0]; if (!r || !G || !pts.start || !pts.end) return null;
+  var A = adjFor(MODE === 'pied' ? 'foot' : 'bike', true), sa = snapEdge(pts.start, A), ta = snapEdge(pts.end, A); if (!sa || !ta) return null;
+  var st = trajetRapide(A, sa, ta); if (!st || !st.length) return null;
+  var mr = metrics(st), mc = r.m, km = mc.len / 1000;
+  var ddb = Math.max(0, mr.db - mc.db), dno2 = isNaN(mr.no2) || isNaN(mc.no2) ? 0 : Math.max(0, mr.no2 - mc.no2);
+  return { km: +km.toFixed(2), ddb: +ddb.toFixed(1), dno2: +dno2.toFixed(1), p: Math.round(km * (ddb + dno2) * 10), m: MODE };
+}
+function lirePoints() { try { var p = JSON.parse(localStorage.getItem('oncyal_points') || '[]'); return Array.isArray(p) ? p : []; } catch (e) { return []; } }
+function ajouterPoints(g) {
+  var p = lirePoints(); p.push({ d: Date.now(), km: g.km, ddb: g.ddb, dno2: g.dno2, p: g.p, m: g.m });
+  if (p.length > 1000) p = p.slice(-1000);
+  try { localStorage.setItem('oncyal_points', JSON.stringify(p)); } catch (e) {}
+  majCompteur();
+}
+function nbCourt(n) { return n >= 10000 ? Math.round(n / 1000) + ' k' : n >= 1000 ? fmt(n / 1000, 1) + ' k' : String(n); }
+function majCompteur() { var t = lirePoints().reduce(function (s, x) { return s + (x.p || 0); }, 0); $('ptsN').textContent = t ? nbCourt(t) : ''; }
+function bilan(liste) { return liste.reduce(function (s, x) { s.p += x.p || 0; s.db += x.ddb || 0; s.no2 += x.dno2 || 0; s.km += x.km || 0; s.n++; return s; }, { p: 0, db: 0, no2: 0, km: 0, n: 0 }); }
+function rendrePoints() {
+  var P = lirePoints(), auj = new Date().toDateString(), sem = Date.now() - 7 * 86400000, h = '';
+  if (!P.length) h = '<p>' + T('Pas encore de points. Calculez un trajet, touchez « Démarrer » et suivez le guidage jusqu’à l’arrivée.', 'No points yet. Calculate a route, tap “Start” and follow the guidance to the end.') + '</p>';
+  else {
+    var lignes = [[T('Aujourd’hui', 'Today'), bilan(P.filter(function (x) { return new Date(x.d).toDateString() === auj; }))],
+      [T('7 derniers jours', 'Last 7 days'), bilan(P.filter(function (x) { return x.d >= sem; }))], [T('Total', 'Total'), bilan(P)]];
+    h += '<table><tr><th></th><th>' + T('Points', 'Points') + '</th><th>' + T('Bruit évité', 'Noise avoided') + '</th><th>' + T('NO₂ évité', 'NO₂ avoided') + '</th><th>' + T('Trajets', 'Trips') + '</th></tr>'
+      + lignes.map(function (l) { var b = l[1]; return '<tr><td>' + l[0] + '</td><td class="g">' + nbCourt(b.p) + '</td><td class="v">' + fmt(b.db, 1) + ' dB</td><td class="v">' + fmt(b.no2, 1) + ' µg/m³</td><td class="v">' + b.n + '</td></tr>'; }).join('') + '</table>';
+    h += '<h3>' + T('Derniers trajets', 'Recent trips') + '</h3><table>' + P.slice(-8).reverse().map(function (x) {
+      var d = new Date(x.d).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'short' });
+      return '<tr><td>' + d + ' · ' + (x.m === 'pied' ? T('à pied', 'on foot') : T('à vélo', 'by bike')) + ' · ' + fmt(x.km, 1) + ' km</td><td>−' + fmt(x.ddb, 1) + ' dB · −' + fmt(x.dno2, 1) + ' µg/m³</td><td class="v">+' + x.p + '</td></tr>';
+    }).join('') + '</table>';
+  }
+  h += '<p>' + T('Les points se gagnent à l’arrivée d’un trajet guidé (« Démarrer »). Le trajet suivi est comparé au plus rapide entre le même départ et la même arrivée : 10 points par kilomètre et par décibel de bruit moyen évité, plus 10 par kilomètre et par µg/m³ de dioxyde d’azote évité. Gardés sur cet appareil uniquement, sans compte.',
+    'Points are earned on arrival of a guided trip (“Start”). The route followed is compared with the fastest one between the same start and destination: 10 points per kilometre and per decibel of average noise avoided, plus 10 per kilometre and per µg/m³ of nitrogen dioxide avoided. Kept on this device only, no account.') + '</p>';
+  if (P.length) h += '<button type="button" class="raz" onclick="razPoints(this)">' + T('Remettre les points à zéro', 'Reset points') + '</button>';
+  $('ppc').innerHTML = h;
+}
+function razPoints(b) {
+  if (!b.dataset.ok) { b.dataset.ok = '1'; b.textContent = T('Toucher encore pour effacer tous les points', 'Tap again to erase all points'); return; }
+  try { localStorage.removeItem('oncyal_points'); } catch (e) {}
+  majCompteur(); rendrePoints();
+}
+function ouvrirPoints(on) {
+  if (on && !$('md').hidden) openMd(false);
+  if (on) rendrePoints();
+  $('pp').hidden = !on; $('ptsB').setAttribute('aria-expanded', on); $('br').style.visibility = on ? 'hidden' : '';
+  (on ? $('pp').querySelector('.x') : $('ptsB')).focus();
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('pp').hidden) ouvrirPoints(false); });
 /* Essai sans GPS (adresse terminée par #simu) : une position avance le long du trajet, 4 fois plus vite que la réalité. */
 function simuler() {
   var P0 = NAV.P.slice(), en0 = NAV.en, Dt0 = NAV.Dt, sv = 0, v = (MODE === 'pied' ? 1.4 : 4.6) * 4;
@@ -1591,6 +1729,7 @@ function warm(ll) {
 }
 var CHAMP = { start: 'aS', end: 'aE' };
 function setPoint(k, ll, label, pan, garder) {
+  if (mode) setMode(mode);   // un point posé autrement (recherche, favori, position) : le mode « toucher la carte » s'arrête, sinon un appui suivant déplacerait ce point
   pts[k] = ll; if (mk[k]) map.removeLayer(mk[k]);
   if (!garder && pts.vias.length) { pts.vias = []; dessinerVias(); }      // nouveau départ ou nouvelle arrivée : les points de passage n'ont plus de sens
   mk[k] = L.marker(ll, { keyboard: false, icon: L.divIcon({ className: '', html: '<div class="pin-i">' + PIN[k] + '</div>', iconSize: [28, 28], iconAnchor: k === 'end' ? [14, 27] : [14, 14] }) }).addTo(map);
@@ -1600,7 +1739,7 @@ function setPoint(k, ll, label, pan, garder) {
   say('', '');
 }
 map.on('click', function (e) {
-  if (!mode) return;
+  if (!mode || NAV || Date.now() - DRAGUE < 500) return;
   var m = mode; setMode(m); setPoint(m, e.latlng, T('Point sur la carte', 'Point on the map'), false);
   if (!(pts.start && pts.end)) setMode(pts.start ? 'end' : 'start');
 });
@@ -1618,10 +1757,15 @@ function locate(k) {
   }, { timeout: 10000, maximumAge: 60000 });
 }
 function bindAddr(k, iid, lid) {
-  var inp = $(iid), ul = $(lid), items = [], cur = -1, timer = 0, seq = 0, ctl = null, memo = {};
+  brancherRecherche($(iid), $(lid), function (it) { setPoint(k, L.latLng(it.y, it.x), it.t, true); },
+    function () { if (pts[k]) { pts[k] = null; if (mk[k]) { map.removeLayer(mk[k]); mk[k] = null; } } });
+}
+/* Champ de recherche de lieux avec suggestions : champs Départ et Arrivée, et adresse d'un favori. */
+function brancherRecherche(inp, ul, choisir, changer) {
+  var items = [], cur = -1, timer = 0, seq = 0, ctl = null, memo = {};
   function hide() { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); cur = -1; }
   function mark(i) { cur = i; Array.prototype.forEach.call(ul.children, function (li, j) { li.classList.toggle('on', j === i); li.setAttribute('aria-selected', j === i); }); if (ul.children[i]) ul.children[i].scrollIntoView({ block: 'nearest' }); }
-  function pick(j) { var it = items[j]; if (!it) return; hide(); setPoint(k, L.latLng(it.y, it.x), it.t, true); }
+  function pick(j) { var it = items[j]; if (!it) return; hide(); choisir(it); }
   function draw(list, msg) {
     items = list; ul.innerHTML = '';
     if (!list.length) { var n = document.createElement('li'); n.className = 'none'; n.textContent = msg; ul.appendChild(n); }
@@ -1670,7 +1814,7 @@ function bindAddr(k, iid, lid) {
     }).catch(function (er) { if (er.name !== 'AbortError' && my === seq) draw([], T('Recherche indisponible. Placez le point avec le bouton carte.', 'Search unavailable. Place the point with the map button.')); });
   }
   inp.addEventListener('input', function () {
-    if (pts[k]) { pts[k] = null; if (mk[k]) { map.removeLayer(mk[k]); mk[k] = null; } }
+    if (changer) changer();
     clearTimeout(timer); var q = inp.value.trim();
     if (q.length < 3) { seq++; return hide(); }
     timer = setTimeout(function () { ask(q); }, 250);
@@ -1687,39 +1831,129 @@ function bindAddr(k, iid, lid) {
 }
 bindAddr('start', 'aS', 'lS'); bindAddr('end', 'aE', 'lE');
 
-/* ---------- Favoris : Maison et Travail, gardés sur cet appareil uniquement (rien n'est envoyé) ---------- */
+/* ---------- Favoris : lieux (Maison, Travail et autres) et trajets enregistrés, gardés sur cet appareil uniquement ----------
+   Un lieu s'enregistre directement dans le menu (adresse cherchée ou position), sans calculer de trajet.
+   Un trajet s'enregistre avec l'étoile de son résumé, avec ses points de passage, ses passages évités et son mode. */
 var FAVN = { maison: ['Maison', 'Home', 'e'], travail: ['Travail', 'Work', ''] };   // 3e valeur : accord féminin
 function esc(x) { return String(x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function favs() { try { return JSON.parse(localStorage.getItem('oncyal_fav') || '{}') || {}; } catch (e) { return {}; } }
 function ecrireFavs(f) { try { localStorage.setItem('oncyal_fav', JSON.stringify(f)); return true; } catch (e) { return false; } }
-function fermerFav() { var m = $('fav'); m.hidden = true; m.dataset.k = ''; }
+function trajetsEnr() { try { var t = JSON.parse(localStorage.getItem('oncyal_trajets') || '[]'); return Array.isArray(t) ? t : []; } catch (e) { return []; } }
+function ecrireTrajets(t) { try { localStorage.setItem('oncyal_trajets', JSON.stringify(t)); return true; } catch (e) { return false; } }
+function nomFav(n) { return FAVN[n] ? T(FAVN[n][0], FAVN[n][1]) : n; }
+function lieuFav(f, id) { return id.indexOf('l:') === 0 ? (f.lieux || [])[+id.slice(2)] : f[id]; }
+function fermerFav() { var m = $('fav'); m.hidden = true; m.dataset.k = ''; m.dataset.ed = ''; }
 function menuFav(k, bt) {
   var m = $('fav'); if (!m.hidden && m.dataset.k === k) return fermerFav();
-  var f = favs(), h = '', nom = function (n) { return T(FAVN[n][0], FAVN[n][1]); };
-  Object.keys(FAVN).forEach(function (n) {
-    h += f[n] ? '<button type="button" role="menuitem" data-u="' + n + '"><b>' + nom(n) + '</b><span>' + esc(f[n].l) + '</span></button>'
-      : '<div class="vide"><b>' + nom(n) + '</b><span>' + T('non enregistré' + FAVN[n][2], 'not saved') + '</span></div>';
-  });
-  if (pts[k]) {
-    h += '<hr>';
-    Object.keys(FAVN).forEach(function (n) { h += '<button type="button" role="menuitem" class="enr" data-s="' + n + '">' + T('Enregistrer ce lieu comme ', 'Save this place as ') + nom(n).toLowerCase() + '</button>'; });
-  } else h += '<p>' + T('Placez d’abord un lieu dans ce champ pour l’enregistrer.', 'Set a place in this field first to save it.') + '</p>';
-  if (f.maison || f.travail) h += '<button type="button" role="menuitem" class="oub" data-o="1">' + T('Oublier les favoris', 'Forget favourites') + '</button>';
-  m.innerHTML = h; m.dataset.k = k; m.hidden = false;
+  m.dataset.k = k; m.dataset.ed = ''; m.hidden = false; rendreFav('');
   var r = bt.getBoundingClientRect(); m.style.top = (r.bottom + 6) + 'px'; m.style.left = Math.max(12, Math.min(r.right - 260, innerWidth - 272)) + 'px';
-  Array.prototype.forEach.call(m.querySelectorAll('[data-u]'), function (b) {
-    b.onclick = function () { var x = favs()[b.dataset.u]; fermerFav(); if (x) setPoint(k, L.latLng(x.a, x.o), x.l, true); };
-  });
-  Array.prototype.forEach.call(m.querySelectorAll('[data-s]'), function (b) {
-    b.onclick = function () {
-      var g = favs(), n = b.dataset.s; g[n] = { a: +pts[k].lat.toFixed(6), o: +pts[k].lng.toFixed(6), l: $(k === 'start' ? 'aS' : 'aE').value || nom(n) };
-      fermerFav(); say(ecrireFavs(g) ? 'ok' : 'ko', ecrireFavs(g) ? nom(n) + T(' enregistré' + FAVN[n][2] + ', sur cet appareil uniquement.', ' saved, on this device only.') : T('Enregistrement impossible sur ce navigateur.', 'Cannot save on this browser.'));
-    };
-  });
-  var o = m.querySelector('[data-o]'); if (o) o.onclick = function () { ecrireFavs({}); fermerFav(); say('', T('Favoris oubliés.', 'Favourites forgotten.')); };
+  m.style.maxHeight = Math.max(220, innerHeight - r.bottom - 18) + 'px';
   var p = m.querySelector('button'); if (p) p.focus();
 }
-document.addEventListener('click', function (e) { var m = $('fav'); if (!m.hidden && !m.contains(e.target) && !e.target.closest('#fS,#fE')) fermerFav(); });
+function ligneFav(attr, titre, sous, attr2, sym, lib) {
+  return '<div class="fl"><button type="button" role="menuitem" ' + attr + '><b>' + titre + '</b><span>' + esc(sous || '') + '</span></button>'
+    + '<button type="button" class="fx" ' + attr2 + ' title="' + lib + '" aria-label="' + lib + ' : ' + titre + '">' + sym + '</button></div>';
+}
+function rendreFav(msg) {
+  var m = $('fav'), k = m.dataset.k, ed = m.dataset.ed, f = favs(), h = '';
+  var tous = function (sel, fn) { Array.prototype.forEach.call(m.querySelectorAll(sel), function (b) { b.onclick = function () { fn(b); }; }); };
+  if (ed) {   // formulaire : nom (lieu libre) et adresse ou position, enregistrés sans calculer de trajet
+    var libre = ed === 'nouveau' || ed === 'autre';
+    h += '<div class="fh">' + (libre ? T('Nouveau lieu', 'New place') : nomFav(ed)) + '</div><div class="ff">';
+    if (libre) h += '<input type="text" id="ffn" maxlength="30" placeholder="' + T('Nom (ex. Sport, Parents)', 'Name (e.g. Gym, Parents)') + '" aria-label="' + T('Nom du lieu', 'Place name') + '">';
+    if (ed === 'autre') h += '<button type="button" class="enr" data-sv="1">' + T('Enregistrer ce point', 'Save this point') + '</button>';
+    else h += '<div class="fld"><input type="text" id="ffa" autocomplete="off" placeholder="' + T('Adresse, ville ou lieu', 'Address, town or place') + '" aria-label="' + T('Adresse', 'Address') + '"><ul class="sug" id="ffl" role="listbox" hidden></ul></div>'
+      + '<button type="button" class="enr" data-pos="1">' + T('Utiliser ma position actuelle', 'Use my current location') + '</button>';
+    h += '<button type="button" class="oub" data-ann="1">' + T('Annuler', 'Cancel') + '</button></div>';
+    m.innerHTML = h;
+    if ($('ffa')) brancherRecherche($('ffa'), $('ffl'), function (it) { sauverLieu(ed, it.y, it.x, it.t); });
+    tous('[data-sv]', function () { if (pts[k]) sauverLieu(ed, pts[k].lat, pts[k].lng, $(CHAMP[k]).value); });
+    tous('[data-pos]', function (b) {
+      if (!navigator.geolocation) return;
+      b.textContent = T('Recherche de votre position…', 'Finding your location…');
+      navigator.geolocation.getCurrentPosition(function (p) {
+        var ll = L.latLng(p.coords.latitude, p.coords.longitude); MYPOS = ll;
+        ready.then(function () { if (!inCov(ll)) b.textContent = T('Position hors de la zone couverte', 'Location outside the covered area'); else sauverLieu(ed, ll.lat, ll.lng, ''); });
+      }, function () { b.textContent = T('Position introuvable : saisissez l’adresse', 'Location not found: type the address'); }, { timeout: 10000, maximumAge: 60000 });
+    });
+    tous('[data-ann]', function () { m.dataset.ed = ''; rendreFav(''); });
+    var c = $('ffn') || $('ffa'); if (c) c.focus();
+    return;
+  }
+  if (msg) h += '<p class="ok" role="status">' + esc(msg) + '</p>';
+  h += '<div class="fh">' + T('Lieux', 'Places') + '</div>';
+  Object.keys(FAVN).forEach(function (n) {
+    h += f[n] ? ligneFav('data-u="' + n + '"', nomFav(n), f[n].l, 'data-ed="' + n + '"', '✎', T('Changer', 'Change'))
+      : '<button type="button" role="menuitem" data-ed="' + n + '"><b>' + nomFav(n) + '</b><span>' + T('Ajouter l’adresse', 'Add the address') + '</span></button>';
+  });
+  (f.lieux || []).forEach(function (x, i) { h += ligneFav('data-u="l:' + i + '"', esc(x.n), x.l, 'data-del="' + i + '"', '×', T('Supprimer', 'Delete')); });
+  h += '<button type="button" role="menuitem" class="enr" data-ed="nouveau">+ ' + T('Ajouter un lieu', 'Add a place') + '</button>';
+  if (pts[k]) h += '<hr><div class="fh">' + (k === 'start' ? T('Enregistrer le départ comme', 'Save the start as') : T('Enregistrer l’arrivée comme', 'Save the destination as')) + '</div><div class="ch">'
+    + Object.keys(FAVN).map(function (n) { return '<button type="button" data-s="' + n + '">' + nomFav(n) + '</button>'; }).join('')
+    + '<button type="button" data-s="autre">' + T('Autre…', 'Other…') + '</button></div>';
+  var tr = trajetsEnr();
+  h += '<hr><div class="fh">' + T('Trajets', 'Routes') + '</div>';
+  if (tr.length) tr.forEach(function (t, i) {
+    h += ligneFav('data-t="' + i + '"', esc(t.n), (t.m === 'pied' ? T('À pied', 'On foot') : T('À vélo', 'By bike')) + (t.v && t.v.length ? ' · ' + t.v.length + T(' point(s) de passage', ' waypoint(s)') : ''), 'data-tdel="' + i + '"', '×', T('Supprimer', 'Delete'));
+  });
+  else h += '<p>' + T('Enregistrez un trajet calculé avec l’étoile de son résumé.', 'Save a calculated route with the star in its summary.') + '</p>';
+  if (f.maison || f.travail || (f.lieux && f.lieux.length)) h += '<button type="button" role="menuitem" class="oub" data-o="1">' + T('Oublier les lieux', 'Forget places') + '</button>';
+  m.innerHTML = h;
+  tous('[data-u]', function (b) { var x = lieuFav(favs(), b.dataset.u); fermerFav(); if (x) setPoint(k, L.latLng(x.a, x.o), x.l, true); });
+  tous('[data-ed]', function (b) { m.dataset.ed = b.dataset.ed; rendreFav(''); });
+  tous('[data-del]', function (b) { var g = favs(); (g.lieux || []).splice(+b.dataset.del, 1); ecrireFavs(g); rendreFav(T('Lieu supprimé.', 'Place deleted.')); });
+  tous('[data-s]', function (b) {
+    var n = b.dataset.s; if (n === 'autre') { m.dataset.ed = 'autre'; return rendreFav(''); }
+    if (pts[k]) sauverLieu(n, pts[k].lat, pts[k].lng, $(CHAMP[k]).value);
+  });
+  tous('[data-t]', function (b) { chargerTrajet(trajetsEnr()[+b.dataset.t]); });
+  tous('[data-tdel]', function (b) { var t = trajetsEnr(); t.splice(+b.dataset.tdel, 1); ecrireTrajets(t); rendreFav(T('Trajet supprimé.', 'Route deleted.')); if ($('enrB')) $('enrB').classList.toggle('on', dejaEnr()); });
+  tous('[data-o]', function () { ecrireFavs({}); rendreFav(T('Lieux oubliés.', 'Places forgotten.')); });
+}
+function sauverLieu(ed, lat, lng, l) {
+  var m = $('fav'), f = favs(), libre = ed === 'nouveau' || ed === 'autre', nom;
+  if (libre) {
+    nom = ($('ffn') ? $('ffn').value.trim() : '').slice(0, 30);
+    if (!nom) { $('ffn').placeholder = T('Donnez d’abord un nom', 'Enter a name first'); $('ffn').focus(); return false; }
+    (f.lieux = f.lieux || []).push({ n: nom, a: +lat.toFixed(6), o: +lng.toFixed(6), l: l || nom });
+  } else { nom = nomFav(ed); f[ed] = { a: +lat.toFixed(6), o: +lng.toFixed(6), l: l || nom }; }
+  var okE = ecrireFavs(f); m.dataset.ed = '';
+  rendreFav(okE ? nom + T(' : enregistré' + (!libre && FAVN[ed] ? FAVN[ed][2] : '') + ' sur cet appareil.', ': saved on this device.') : T('Enregistrement impossible sur ce navigateur.', 'Cannot save on this browser.'));
+  return okE;
+}
+/* Trajet en cours, sous la forme enregistrée. */
+function trajetCourant(n) {
+  var c = function (p, l) { return { a: +p.lat.toFixed(6), o: +p.lng.toFixed(6), l: l || '' }; };
+  return { n: n, m: MODE, s: c(pts.start, $('aS').value), e: c(pts.end, $('aE').value),
+    v: pts.vias.map(function (p) { return [+p.lat.toFixed(6), +p.lng.toFixed(6)]; }), ev: Array.from(EVITE) };
+}
+function signatureTrajet(t) { return [t.m, t.s.a, t.s.o, t.e.a, t.e.o, JSON.stringify(t.v || []), (t.ev || []).slice().sort().join(';')].join('|'); }
+function dejaEnr() { if (!pts.start || !pts.end) return false; var sg = signatureTrajet(trajetCourant('')); return trajetsEnr().some(function (t) { return t && t.s && t.e && signatureTrajet(t) === sg; }); }
+function voletEnr() {
+  var v = $('enrT'), b = $('enrB'), on = v.hidden; v.hidden = !on; b.setAttribute('aria-expanded', on);
+  if (!on) return;
+  var court = function (x) { return String(x).split(',')[0].trim().slice(0, 18); };
+  $('enrN').value = (court($('aS').value || T('Départ', 'Start')) + ' → ' + court($('aE').value || T('Arrivée', 'Destination'))).slice(0, 40);
+  $('enrN').focus(); $('enrN').select();
+}
+function enregistrerTrajet() {
+  if (!pts.start || !pts.end) return;
+  var t0 = trajetCourant(($('enrN').value.trim() || T('Mon trajet', 'My route')).slice(0, 40)), sg = signatureTrajet(t0);
+  var t = trajetsEnr().filter(function (x) { return x && x.s && x.e && signatureTrajet(x) !== sg; }); t.unshift(t0); if (t.length > 20) t.length = 20;
+  var okE = ecrireTrajets(t); $('enrT').hidden = true; $('enrB').setAttribute('aria-expanded', false); $('enrB').classList.toggle('on', okE);
+  say(okE ? 'ok' : 'ko', okE ? T('Trajet enregistré sur cet appareil : retrouvez-le avec l’étoile à côté du départ ou de l’arrivée.', 'Route saved on this device: find it with the star next to the start or destination.') : T('Enregistrement impossible sur ce navigateur.', 'Cannot save on this browser.'));
+}
+/* Rouvre un trajet enregistré : mode, départ, arrivée, points de passage et passages évités. */
+function chargerTrajet(t) {
+  if (!t || !t.s || !t.e) return;
+  fermerFav(); clearAll();
+  if ((t.m === 'pied' ? 'pied' : 'velo') !== MODE) choisirMode(t.m, true);
+  pts.vias = (t.v || []).map(function (p) { return L.latLng(p[0], p[1]); }); dessinerVias();
+  setPoint('start', L.latLng(t.s.a, t.s.o), t.s.l || T('Départ', 'Start'), false, true);
+  pts.end = L.latLng(t.e.a, t.e.o); EVCLE = cleTrajet(); EVITE = new Set(t.ev || []); pts.end = null;   // passages évités gardés
+  return setPoint('end', L.latLng(t.e.a, t.e.o), t.e.l || T('Arrivée', 'Destination'), false, true);
+}
+document.addEventListener('click', function (e) { var m = $('fav'); if (!m.hidden && e.target.isConnected && !m.contains(e.target) && !e.target.closest('#fS,#fE')) fermerFav(); });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('fav').hidden) fermerFav(); });
 
 /* ---------- Langue de l'interface ----------
@@ -1739,6 +1973,7 @@ function changerLangue() { try { localStorage.setItem('oncyal_lang', LANG === 'e
 appliquerLangue();
 try { if (localStorage.getItem('oncyal_mode') === 'pied' && !/[?&]m=/.test(location.search) && !/[?&]de=/.test(location.search)) choisirMode('pied', true); } catch (e) {}
 majFond();
+majCompteur();
 lireURL();
 if (location.hash === '#tests') ready.then(function () { setTimeout(lancerTests, 500); });
 
